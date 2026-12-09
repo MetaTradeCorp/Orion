@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a12">
+<meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Orion">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Orion</title>
+<script>try{var __s=localStorage.getItem("orion-skin");if(__s&&/^(or|matrix|neon)$/.test(__s))document.documentElement.setAttribute("data-skin",__s)}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: cockpit de téléphone. Une colonne, un orbe vocal en vedette, trois vues (Brief, Marchés, Agenda) sous une barre d'onglets fixe. Sombre d'abord, clair en option. */
+:root {
+  --bg: #060a12;
+  --bg-2: #0a111c;
+  --surface: #0d1624;
+  --surface-2: #121e30;
+  --line: #1d2e47;
+  --fg: #e8f1ff;
+  --muted: #8197b6;
+  --accent: #38e1ff;
+  --accent-2: #9a86ff;
+  --accent-fg: #021821;
+  --up: #34e0a1;
+  --down: #ff5f7e;
+  --warn: #ffb84a;
+  --warn-bg: #2b2210;
+  --grid: rgba(56, 225, 255, 0.05);
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ic-sun: #ffc24a;
+  --ic-moon: #cfe0ff;
+  --ic-cloud: #9fb4d3;
+  --ic-rain: #5cc8ff;
+  --ic-snow: #e8f1ff;
+  --ic-bolt: #ffd84a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eef3f9;
+    --bg-2: #e4ecf5;
+    --surface: #ffffff;
+    --surface-2: #e6eef7;
+    --line: #c5d3e4;
+    --fg: #0e1b2c;
+    --muted: #4d627d;
+    --accent: #006f8e;
+    --accent-2: #5b46d6;
+    --accent-fg: #ffffff;
+    --up: #0b7a52;
+    --down: #c2284a;
+    --warn: #8a5700;
+    --warn-bg: #f6ecd4;
+    --grid: rgba(0, 111, 142, 0.07);
+    --ic-sun: #d98200;
+    --ic-moon: #5b6fb5;
+    --ic-cloud: #6b7f9c;
+    --ic-rain: #1b7fb5;
+    --ic-snow: #5a8ab0;
+    --ic-bolt: #c28a00;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #eef3f9;
+  --bg-2: #e4ecf5;
+  --surface: #ffffff;
+  --surface-2: #e6eef7;
+  --line: #c5d3e4;
+  --fg: #0e1b2c;
+  --muted: #4d627d;
+  --accent: #006f8e;
+  --accent-2: #5b46d6;
+  --accent-fg: #ffffff;
+  --up: #0b7a52;
+  --down: #c2284a;
+  --warn: #8a5700;
+  --warn-bg: #f6ecd4;
+  --grid: rgba(0, 111, 142, 0.07);
+  --ic-sun: #d98200;
+  --ic-moon: #5b6fb5;
+  --ic-cloud: #6b7f9c;
+  --ic-rain: #1b7fb5;
+  --ic-snow: #5a8ab0;
+  --ic-bolt: #c28a00;
+  color-scheme: light;
+}
+
+/* Styles de couleur au choix (cyan = défaut) */
+:root[data-skin="or"] { --accent: #ffc24a; --accent-2: #ff7a45; --accent-fg: #1a1000; --grid: rgba(255, 194, 74, 0.05); }
+:root[data-skin="matrix"] { --accent: #3dff9a; --accent-2: #12c2a0; --accent-fg: #021a0e; --grid: rgba(61, 255, 154, 0.05); }
+:root[data-skin="neon"] { --accent: #ff4fd8; --accent-2: #4f8bff; --accent-fg: #1b0218; --grid: rgba(255, 79, 216, 0.05); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-skin="or"] { --accent: #8a5a00; --accent-2: #b3411a; --accent-fg: #ffffff; --grid: rgba(138, 90, 0, 0.07); }
+  :root:not([data-theme="dark"])[data-skin="matrix"] { --accent: #0b7a45; --accent-2: #0a6b78; --accent-fg: #ffffff; --grid: rgba(11, 122, 69, 0.07); }
+  :root:not([data-theme="dark"])[data-skin="neon"] { --accent: #b3139a; --accent-2: #2a56c9; --accent-fg: #ffffff; --grid: rgba(179, 19, 154, 0.07); }
+}
+:root[data-theme="light"][data-skin="or"] { --accent: #8a5a00; --accent-2: #b3411a; --accent-fg: #ffffff; --grid: rgba(138, 90, 0, 0.07); }
+:root[data-theme="light"][data-skin="matrix"] { --accent: #0b7a45; --accent-2: #0a6b78; --accent-fg: #ffffff; --grid: rgba(11, 122, 69, 0.07); }
+:root[data-theme="light"][data-skin="neon"] { --accent: #b3139a; --accent-2: #2a56c9; --accent-fg: #ffffff; --grid: rgba(179, 19, 154, 0.07); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 14px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+a { color: var(--accent); }
+button, select, input { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+.app { max-width: 520px; margin: 0 auto; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 18px; }
+
+/* Barre du haut */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.28em; }
+.clock { text-align: right; line-height: 1.25; }
+.clock .t { font-family: var(--font-data); font-size: 15px; font-weight: 500; }
+.clock .d { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); display: block; }
+.chip.on { color: var(--fg); border-color: color-mix(in srgb, var(--up) 55%, var(--line)); }
+.chip.on i { background: var(--up); box-shadow: 0 0 8px var(--up); }
+
+/* Cartes HUD */
+.card { position: relative; border: 1px solid var(--line); border-radius: 6px; padding: 14px;
+  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--accent) 4%, transparent) 3px 4px);
+  background-size: 12px 1.5px, 1.5px 12px, 12px 1.5px, 1.5px 12px, auto;
+  background-position: right top, right top, left bottom, left bottom, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 26px -14px color-mix(in srgb, var(--accent) 40%, transparent);
+  animation: rise 0.5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card::before, .card::after { content: ""; position: absolute; width: 12px; height: 12px; border: 1.5px solid var(--accent); pointer-events: none; }
+.card::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.card::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+.label { font: 600 11px var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+.view[hidden] { display: none !important; }
+.view { display: flex; flex-direction: column; gap: 16px; }
+
+/* Orbe */
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 4px; }
+.orb { position: relative; width: min(74vw, 280px); aspect-ratio: 1; max-width: 100%; border: 0; background: transparent; padding: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.orb canvas { display: block; width: 100%; height: 100%; }
+.orb-label { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; text-align: center; font: 700 12px var(--font-display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg); }
+.chapnow { min-height: 1.7em; text-align: center; font: 600 15px var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+.chapnow.hintline { color: var(--muted); font: 400 14px var(--font-body); letter-spacing: 0; text-transform: none; text-shadow: none; }
+.prog { width: 100%; max-width: 320px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 8px var(--accent); transition: width 0.4s ease; }
+.chaps { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; width: 100%; }
+.chaps button { min-height: 36px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--muted); font: 600 10.5px var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.chaps button.done { color: var(--fg); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.chaps button.cur { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ctrls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.btn { min-height: 44px; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 12px; }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--surface-2); color: var(--muted); font: 500 13px var(--font-data); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.status { font-size: 12.5px; color: var(--muted); text-align: center; min-height: 1.3em; }
+
+select { width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; }
+details.fold summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+details.fold summary::-webkit-details-marker { display: none; }
+details.fold summary::after { content: "+"; font-family: var(--font-data); color: var(--accent); }
+details.fold[open] summary::after { content: "−"; }
+.voice-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.voice-row label { font: 500 12px var(--font-data); color: var(--muted); min-width: 64px; }
+.voice-row input[type="range"] { flex: 1 1 140px; min-height: 44px; accent-color: var(--accent); }
+.voice-row label.fxl { min-width: 0; color: var(--fg); font: 400 14px var(--font-body); }
+.voice-row input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatches button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.swatches button[aria-pressed="true"] { border-color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 20%, transparent); }
+.lines { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.lines li { font-size: 14px; color: var(--muted); }
+.lines li.cur { color: var(--fg); }
+
+/* Fraîcheur */
+.fresh { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 60%, var(--line)); }
+.fresh .label { color: var(--warn); }
+.fresh p { font-size: 14px; margin-top: 6px; }
+.fresh .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin-top: 10px; font: 400 12px var(--font-data); color: var(--muted); }
+.fresh .grid b { color: var(--fg); font-weight: 500; }
+
+/* Météo */
+.wx-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.wx-list { display: flex; flex-direction: column; margin-top: 4px; }
+.wx-row { position: relative; overflow: hidden; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px; margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; }
+.wx-row > * { position: relative; }
+.wx-row.day { background-image: linear-gradient(100deg, color-mix(in srgb, var(--ic-sun) 16%, transparent), transparent 75%); }
+.wx-row.night { background-image: radial-gradient(1px 1px at 62% 14%, var(--ic-moon) 60%, transparent), radial-gradient(1px 1px at 78% 10%, var(--ic-moon) 60%, transparent), radial-gradient(1.4px 1.4px at 48% 18%, var(--ic-moon) 60%, transparent), linear-gradient(100deg, color-mix(in srgb, #3a52d6 26%, transparent), transparent 75%); }
+.wx-row.aurora::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 5%, rgba(61, 255, 154, 0.30) 30%, rgba(154, 134, 255, 0.32) 58%, transparent 90%); background-size: 220% 100%; filter: blur(7px); animation: aurora 7s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes aurora { from { background-position: 0% 0; opacity: 0.55; } to { background-position: 100% 0; opacity: 1; } }
+.wx-ic { width: 40px; height: 40px; display: block; overflow: visible; }
+.wx-ic .spin { transform-box: fill-box; transform-origin: center; animation: spin 16s linear infinite; }
+.wx-ic .drift { animation: drift 5s ease-in-out infinite alternate; }
+.wx-ic .drop { animation: fall 1.1s linear infinite; }
+.wx-ic .flake { animation: fall 2.6s linear infinite; }
+.wx-ic .bolt { animation: flash 2.4s steps(1) infinite; }
+.wx-ic .pulse { animation: pulse 3.4s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+@keyframes fall { 0% { transform: translateY(-4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(7px); opacity: 0; } }
+@keyframes flash { 0%, 62%, 100% { opacity: 0.35; } 70%, 92% { opacity: 1; } }
+@keyframes pulse { 50% { opacity: 0.6; } }
+.wx-name b { font: 600 15px var(--font-display); }
+.wx-name span { display: block; font: 400 11px var(--font-data); color: var(--muted); }
+.wx-temp { font: 700 24px var(--font-data); text-align: right; }
+.wx-temp.nc { color: var(--muted); font-size: 18px; }
+.wx-desc { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+
+/* Points clés */
+.kv { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+.kv > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.kv > div:first-child { border-top: 0; }
+.kv .k { font: 600 11px var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.kv .v { min-width: 0; }
+.kv .v small { display: block; color: var(--muted); margin-top: 2px; font-size: 12.5px; }
+@media (max-width: 400px) { .kv > div { grid-template-columns: 1fr; } }
+
+/* Marchés */
+.assets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.asset { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.asset.wide { grid-column: 1 / -1; }
+.a-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.a-name { font: 600 15px var(--font-display); }
+.a-sym { font: 400 11px var(--font-data); color: var(--muted); }
+.a-price { font: 700 22px var(--font-data); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.a-price.nc { color: var(--muted); font-size: 18px; }
+.a-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 400 11px var(--font-data); color: var(--muted); }
+.pill { display: inline-block; font: 700 12px var(--font-data); padding: 2px 7px; border-radius: 4px; background: var(--surface-2); }
+.pill.up { color: var(--up); }
+.pill.down { color: var(--down); }
+.pill.na { color: var(--muted); font-weight: 400; }
+.stale { font: 700 10px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 0 5px; }
+.liveTag { font: 700 10px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--up); border: 1px solid var(--up); border-radius: 3px; padding: 0 5px; }
+.asset.up { box-shadow: inset 2px 0 0 var(--up), 0 8px 26px -14px color-mix(in srgb, var(--up) 45%, transparent); }
+.asset.down { box-shadow: inset 2px 0 0 var(--down), 0 8px 26px -14px color-mix(in srgb, var(--down) 45%, transparent); }
+.asset.up .a-price { color: var(--up); text-shadow: 0 0 14px color-mix(in srgb, var(--up) 45%, transparent); }
+.asset.down .a-price { color: var(--down); text-shadow: 0 0 14px color-mix(in srgb, var(--down) 45%, transparent); }
+.a-note { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+.sess { display: flex; flex-direction: column; gap: 6px; }
+.sess h3 { font-size: 16px; }
+.sess .when { font: 400 11px var(--font-data); color: var(--muted); }
+.idx { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.idx li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
+.idx .lv { color: var(--muted); font: 400 12px var(--font-data); margin-left: 6px; }
+
+.list { list-style: none; margin: 8px 0 0; padding: 0; }
+.list li { padding: 10px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; }
+.list li:first-child { border-top: 0; }
+.list .k { font: 600 11px var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.list .v small { display: block; color: var(--muted); margin-top: 2px; font-size: 12.5px; }
+@media (max-width: 400px) { .list li { grid-template-columns: 1fr; } }
+.links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.foot { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.foot ul { margin: 0; padding-left: 18px; }
+
+/* Onglets */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+.tabs nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; max-width: 520px; }
+.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; padding: 8px 4px; border-radius: 6px; text-decoration: none; color: var(--muted); font: 600 10px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.tabs a svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tabs a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Mini-graphiques, trading, globe */
+.a-spark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.spark { width: 100%; min-width: 0; height: 32px; display: block; overflow: visible; }
+.spark path { vector-effect: non-scaling-stroke; }
+.spark .ln { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.spark .ar { fill: currentColor; fill-opacity: 0.13; stroke: none; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.opts.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.opts button { flex: none; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--muted); font: 600 11px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.opts button[aria-pressed="true"] { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); }
+.chart-wrap { position: relative; width: 100%; height: 340px; margin-top: 8px; }
+.chart-wrap canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.chart-read { margin: 10px 0 0; font: 400 11.5px var(--font-data); color: var(--muted); min-height: 2.8em; overflow-wrap: anywhere; }
+.chart-read b { color: var(--fg); font-weight: 500; }
+.heat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tile { position: relative; text-align: left; border: 1px solid var(--line); border-radius: 6px; padding: 10px; cursor: pointer; background-color: color-mix(in srgb, var(--surface) 70%, transparent); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .t-name { font: 600 14px var(--font-display); }
+.tile .t-name span { font: 400 10.5px var(--font-data); color: var(--muted); margin-left: 6px; }
+.tile .t-price { font: 700 17px var(--font-data); overflow-wrap: anywhere; }
+.tile .t-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 400 11px var(--font-data); color: var(--muted); }
+.tv-box { position: relative; width: 100%; height: 440px; margin-top: 10px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; place-items: center; padding: 12px; text-align: center; }
+.tv-box.tall { height: 540px; }
+.tv-box .hint { margin: 0; }
+.zrow { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.zrow:first-child { border-top: 0; }
+.z-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 14px var(--font-display); }
+.z-head .bull { color: var(--up); }
+.z-head .bear { color: var(--down); }
+.z-sub { font: 400 12px var(--font-data); color: var(--muted); overflow-wrap: anywhere; }
+.z-sub b { color: var(--fg); font-weight: 500; }
+.z-dots { display: inline-flex; gap: 3px; align-items: center; font: 700 12px var(--font-data); }
+.z-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: block; }
+.z-dots i.on { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.z-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.ztag { font: 600 10px var(--font-data); letter-spacing: 0.04em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.ztag.ok { color: var(--up); border-color: color-mix(in srgb, var(--up) 55%, var(--line)); }
+.zinfo { font-size: 13px; line-height: 1.45; padding: 8px 0; border-top: 1px solid var(--line); }
+.zinfo:first-child { border-top: 0; }
+.zinfo b { font-weight: 600; }
+.tile::before, .tile::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--accent); pointer-events: none; }
+.tile::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.tile::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.tile.up { box-shadow: inset 2px 0 0 var(--up), 0 8px 22px -14px var(--up); }
+.tile.down { box-shadow: inset 2px 0 0 var(--down), 0 8px 22px -14px var(--down); }
+.t-bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.t-bar i { display: block; height: 100%; border-radius: 2px; }
+.t-bar i.up { background: var(--up); box-shadow: 0 0 8px var(--up); }
+.t-bar i.down { background: var(--down); box-shadow: 0 0 8px var(--down); }
+.scan { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; font: 600 10px var(--font-display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.scan i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+.scan::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); opacity: 0.5; }
+.z-ring { position: relative; width: 64px; height: 64px; }
+.z-ring svg { width: 64px; height: 64px; display: block; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
+.z-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px var(--font-data); }
+.z-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.z-track { grid-column: 1 / -1; position: relative; height: 24px; border-radius: 3px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 7%, transparent) 50%, transparent); }
+.z-track .z { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; border: 1px solid currentColor; background: linear-gradient(90deg, color-mix(in srgb, currentColor 45%, transparent), color-mix(in srgb, currentColor 10%, transparent)); box-shadow: 0 0 12px color-mix(in srgb, currentColor 50%, transparent); }
+.z-track .p { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.z-track .p::after { content: "PRIX"; position: absolute; top: -13px; left: -14px; font: 600 9px var(--font-data); color: var(--accent); }
+.z-track-wrap { grid-column: 1 / -1; padding-top: 12px; } font: 600 11px var(--font-data); color: var(--accent); }
+.tile.near { border-color: var(--accent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+.globe-wrap { width: 100%; height: 230px; margin-top: 4px; }
+.globe-wrap canvas { display: block; width: 100%; height: 100%; }
+
+/* Écran de démarrage */
+.boot { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer; transition: opacity 0.5s ease, visibility 0.5s;
+  background-color: var(--bg);
+  background-image: radial-gradient(60% 40% at 50% 45%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px; }
+.boot.off { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-in { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.boot-card { width: min(84vw, 400px); background: #000; border-radius: 24px; overflow: hidden; padding-bottom: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent); }
+.boot-art { display: block; width: 100%; height: auto; }
+.boot-word { display: block; width: 66%; height: auto; margin: -2px auto 0; }
+.boot-title { font: 700 22px var(--font-display); letter-spacing: 0.4em; padding-left: 0.4em; }
+.boot-sub { font: 500 12px var(--font-data); color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; min-height: 1.5em; }
+.boot-bar { width: 190px; height: 2px; background: var(--line); overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: bootload 1.6s ease forwards; }
+@keyframes bootload { to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <div class="boot-card"><img class="boot-art" src="orion-splash.jpg" alt="" width="800" height="493"><img class="boot-word" src="orion-word.png" alt="ORION" width="560" height="97"></div>
+    <div class="boot-sub" id="boot-sub">Initialisation</div>
+    <div class="boot-bar"><i></i></div>
+  </div>
+</div>
+<main class="app">
+  <header class="bar">
+    <div class="brand">
+      <img src="logo-head.png" width="36" height="36" alt="Logo Orion" style="display:block;flex:none;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 0 14px color-mix(in srgb,var(--accent) 35%,transparent)">
+      <h1>ORION</h1>
+    </div>
+    <div class="clock"><div class="t" id="clock-t">--:--</div><div class="d" id="clock-d"></div></div>
+  </header>
+  <div class="chips" id="chips" aria-label="Sessions de marché, heure de Paris"></div>
+
+  <!-- BRIEF -->
+  <section class="view" id="v-brief" aria-label="Brief">
+    <div class="stage">
+      <button class="orb" id="orb" type="button" aria-label="Écouter le debrief à voix haute">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <span class="orb-label" id="orb-label">Écouter</span>
+      </button>
+      <p class="chapnow hintline" id="chap" aria-live="polite">Touche l'orbe pour écouter ton debrief.</p>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="chaps" id="chaps" role="group" aria-label="Chapitres du debrief"></div>
+      <div class="ctrls">
+        <button class="btn" id="stop" type="button" disabled>Arrêter</button>
+        <div class="seg" role="group" aria-label="Vitesse de lecture">
+          <button type="button" data-rate="0.9" aria-pressed="false">0,9×</button>
+          <button type="button" data-rate="1" aria-pressed="true">1×</button>
+          <button type="button" data-rate="1.15" aria-pressed="false">1,15×</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <details class="card fold" id="voice-box">
+      <summary><h2 class="label">Voix</h2></summary>
+      <div class="voice-body">
+        <div class="voice-row">
+          <label for="voice-sel">Voix</label>
+          <select id="voice-sel" aria-label="Choisir la voix"></select>
+        </div>
+        <div class="voice-row">
+          <label for="pitch">Hauteur</label>
+          <input id="pitch" type="range" min="0.8" max="1.4" step="0.05" value="1.05" aria-label="Hauteur de la voix">
+          <button class="btn small" id="voice-test" type="button">Tester</button>
+        </div>
+        <p class="hint" id="voice-hint"></p>
+      </div>
+    </details>
+
+    <details class="card fold" id="look-box">
+      <summary><h2 class="label">Apparence</h2></summary>
+      <div class="voice-body">
+        <div class="voice-row">
+          <label>Style</label>
+          <div class="swatches" id="swatches" role="group" aria-label="Style de couleur"></div>
+        </div>
+        <div class="voice-row">
+          <input id="fx" type="checkbox" checked>
+          <label class="fxl" for="fx">Bip et vibration au toucher</label>
+        </div>
+      </div>
+    </details>
+
+    <div class="card">
+      <div class="wx-head">
+        <h2 class="label">Météo du jour</h2>
+        <button class="btn small" id="refresh" type="button">Actualiser</button>
+      </div>
+      <div class="globe-wrap"><canvas id="globe" role="img" aria-label="Globe terrestre avec tes 5 villes"></canvas></div>
+      <div class="wx-list" id="wx-list"></div>
+      <p class="hint" id="wx-foot"></p>
+    </div>
+
+    <div class="card fresh" role="note">
+      <h2 class="label">Fraîcheur des données</h2>
+      <p id="fresh-text">Chaque donnée porte sa date ou son heure.</p>
+      <div class="grid" id="fresh-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="label">À retenir</h2>
+      <div class="kv" id="key"></div>
+    </div>
+
+    <details class="card fold" id="script-box">
+      <summary><h2 class="label">Texte du debrief</h2></summary>
+      <ol class="lines" id="lines"></ol>
+    </details>
+  </section>
+
+  <!-- MARCHÉS -->
+  <section class="view" id="v-marches" aria-label="Marchés" hidden>
+    <h2 class="label">Actifs suivis</h2>
+    <div class="assets" id="assets"></div>
+    <h2 class="label">Sessions</h2>
+    <div class="assets" id="sessions"></div>
+  </section>
+
+  <!-- TRADING -->
+  <section class="view" id="v-trading" aria-label="Trading" hidden>
+    <div class="scan" id="scan"><i></i><span id="scan-txt">Radar des zones</span></div>
+    <div class="card">
+      <h2 class="label">Carte de chaleur</h2>
+      <div class="heat" id="heat"></div>
+      <p class="hint">Touche une case pour ouvrir son graphique.</p>
+    </div>
+    <div class="card" id="ch-card">
+      <div class="wx-head"><h2 class="label">Graphique en bougies</h2><button class="btn small" id="ch-reload" type="button">Recharger</button></div>
+      <div class="opts scroll" id="ch-assets" role="group" aria-label="Actif"></div>
+      <div class="opts" id="ch-periods" role="group" aria-label="Période"></div>
+      <div class="opts" id="ch-layers" role="group" aria-label="Calques d'analyse"></div>
+      <p class="chart-read" id="ch-read" aria-live="polite"></p>
+      <div class="chart-wrap"><canvas id="ch" role="img" aria-label="Graphique en bougies"></canvas></div>
+      <p class="hint" id="ch-foot"></p>
+    </div>
+    <div class="card" id="zones-card">
+      <div class="wx-head"><h2 class="label">Zones à surveiller</h2><span class="a-sym" id="zones-for"></span></div>
+      <div id="zones"></div>
+      <p class="hint">Repères calculés automatiquement sur les bougies affichées (order blocks, FVG, cassures de structure, OTE Fibonacci). Ce ne sont pas des signaux d'achat ou de vente.</p>
+    </div>
+    <div class="card">
+      <h2 class="label">Marchés mondiaux</h2>
+      <div class="opts scroll" id="tv-syms" role="group" aria-label="Marché"></div>
+      <div class="tv-box" id="tv-box"><button class="btn" id="tv-load" type="button">Charger le graphique</button></div>
+      <p class="hint">Graphique TradingView en direct (Internet requis). Selon le marché, les cours peuvent être différés.</p>
+    </div>
+    <div class="foot"><p>Information de marché, pas un conseil d'investissement.</p></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="view" id="v-agenda" aria-label="Agenda" hidden>
+    <div class="card">
+      <h2 class="label">Points d'attention</h2>
+      <ul class="list" id="watch"></ul>
+    </div>
+    <div class="card">
+      <h2 class="label">Calendrier économique en direct</h2>
+      <div class="tv-box tall" id="cal-box"><button class="btn" id="cal-load" type="button">Charger le calendrier</button></div>
+      <p class="hint">Annonces de la semaine (États-Unis, zone euro, France, Chine, Japon, Royaume-Uni). Fourni par TradingView, Internet requis.</p>
+    </div>
+    <div class="card">
+      <h2 class="label">Agenda</h2>
+      <ul class="list" id="agenda"></ul>
+      <div class="links">
+        <a href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Calendrier Investing.com</a>
+        <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">Calendrier TradingView</a>
+      </div>
+    </div>
+    <div class="foot">
+      <p>Information de marché, pas un conseil d'investissement. Les décisions restent les tiennes.</p>
+      <p>Sources :</p>
+      <ul id="sources"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="tabs">
+  <nav aria-label="Navigation">
+    <a href="#brief" data-view="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>Brief</a>
+    <a href="#marches" data-view="marches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>Marchés</a>
+    <a href="#trading" data-view="trading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M7 15v5M17 5v2M17 16v4"/><rect x="5" y="6" width="4" height="9" rx="0.5"/><rect x="15" y="7" width="4" height="9" rx="0.5"/></svg>Trading</a>
+    <a href="#agenda" data-view="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TZ = "Europe/Paris";
+
+  // ---------- Villes (Perpignan en premier) ----------
+  var CITIES = [
+    { id: "perpignan", name: "Perpignan", sub: "France", say: "À Perpignan", lat: 42.6887, lon: 2.8948, tz: "Europe/Paris" },
+    { id: "noumea", name: "Nouvelle-Calédonie", sub: "Nouméa", say: "En Nouvelle-Calédonie, à Nouméa", lat: -22.2758, lon: 166.458, tz: "Pacific/Noumea" },
+    { id: "tahiti", name: "Tahiti", sub: "Papeete", say: "À Tahiti, à Papeete", lat: -17.5516, lon: -149.5585, tz: "Pacific/Tahiti" },
+    { id: "newyork", name: "New York", sub: "États-Unis", say: "À New York", lat: 40.7128, lon: -74.006, tz: "America/New_York" },
+    { id: "pole", name: "Pôle Nord", sub: "90° N", say: "Au Pôle Nord", lat: 90, lon: 0, tz: "UTC" }
+  ];
+
+  var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=" + CITIES.map(function (c) { return c.lat; }).join(",") +
+    "&longitude=" + CITIES.map(function (c) { return c.lon; }).join(",") +
+    "&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1";
+  var MK_URL = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,near,pax-gold&sparkline=true&price_change_percentage=24h,7d";
+  var CG_URL = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,near,pax-gold&vs_currencies=usd&include_24hr_change=true";
+
+  // ---------- Données de repli (recherches web du 20 et 21 novembre 2026) ----------
+  var ASSETS = [
+    { name: "Bitcoin", sym: "BTC", cg: "bitcoin", price: 58980, d: 0, cur: "$", chg: -5.4, lbl: "24 h", asof: "2026-11-20", wide: true, noteDate: "20 nov",
+      note: "Passe sous 60 000 $, plus bas depuis septembre 2024. Plus bas du jour 57 778 $. ETF bitcoin : −582 M$ le 19 nov, −3,47 Md$ sur novembre." },
+    { name: "Ethereum", sym: "ETH", cg: "ethereum", price: 1618, d: 0, cur: "$", chg: -7.8, lbl: "24 h", asof: "2026-11-20", noteDate: "20 nov",
+      note: "Plus bas du jour 1 577 $." },
+    { name: "Solana", sym: "SOL", cg: "solana", price: 68.94, d: 2, cur: "$", chg: -5.65, lbl: "24 h", asof: "2026-11-20", note: "" },
+    { name: "NEAR", sym: "NEAR", cg: "near", price: 3.13, d: 2, cur: "$", chg: -6.9, lbl: "24 h", asof: "2026-11-15", liveNote: "",
+      note: "Dernier prix vérifié. Le marché crypto a beaucoup baissé depuis : le prix actuel est probablement plus bas." },
+    { name: "Or", sym: "XAU/USD", cg: "pax-gold", price: 3785.23, d: 2, cur: "$", chg: -2.48, lbl: "jour", asof: "2026-11-17",
+      liveNote: "Cours via PAXG, un jeton adossé à l'once d'or : proche du cours spot, pas identique.",
+      note: "Dernier prix vérifié. Le fonds GLD perdait 1,76 % le 19 nov, à titre indicatif." },
+    { name: "S&P 500", sym: "SPX", price: 7175.83, d: 2, cur: "", chg: -2.02, lbl: "jour", asof: "2026-11-19",
+      note: "6e baisse d'affilée. 8,2 % sous le record du 6 oct. VIX à 28,44." },
+    { name: "MSCI World", sym: "", price: null, chg: null, asof: null, note: "Aucune donnée fiable trouvée." },
+    { name: "Chine", sym: "MSCI China", price: null, chg: null, asof: null,
+      note: "MSCI China non trouvé. Un résumé de marché donne le Hang Seng à +2,62 % sur la séance asiatique du 19 nov (à confirmer)." }
+  ];
+
+  var SESSIONS = [
+    { title: "Asie", when: "Clôtures du 18 nov",
+      items: [
+        { n: "Nikkei 225", lv: "59 024", c: 0.28 },
+        { n: "Hang Seng", lv: "23 295", c: -0.91 },
+        { n: "Shanghai", lv: "3 588", c: null },
+        { n: "Kospi", lv: "5 067", c: 1.99 },
+        { n: "ASX 200", lv: "8 822", c: -0.69 }
+      ] },
+    { title: "Europe", when: "19 nov, via ETF cotés aux États-Unis (indicatif)",
+      items: [
+        { n: "Allemagne", lv: "", c: -2.05 },
+        { n: "France", lv: "", c: -1.34 },
+        { n: "Royaume-Uni", lv: "", c: -1.37 }
+      ], extra: "Clôtures officielles des indices non trouvées." },
+    { title: "États-Unis", when: "Clôtures du jeudi 19 nov",
+      items: [
+        { n: "S&P 500", lv: "7 175,83", c: -2.02 },
+        { n: "Nasdaq", lv: "23 879,20", c: -2.25 },
+        { n: "Dow Jones", lv: "49 097,06", c: -2.19 }
+      ], extra: "Dow sous 50 000 pour la première fois depuis juin. Clôture du vendredi 20 nov non trouvée." }
+  ];
+
+  var KEY = [
+    { k: "Crypto", t: "Bitcoin sous 60 000 $ le 20 nov, ETH −7,8 %, SOL −5,65 % sur 24 h.", s: "Plus de 700 M$ de positions liquidées en 24 h, surtout des achats à effet de levier." },
+    { k: "Actions", t: "S&P 500 −2,02 % jeudi 19 nov, après une ouverture en hausse. Sixième baisse de suite.", s: "Seules 38 valeurs sur 503 ont monté." },
+    { k: "Fed", t: "Hausse de 25 points de base en décembre donnée à 94 à 96 % par les marchés.", s: "Taux à 10 ans américain à 5,04 %." }
+  ];
+
+  var WATCH = [
+    { k: "Fed", t: "CME FedWatch autour de 94 %, contrats à terme à 96,4 % pour une hausse de 25 pb le 9 décembre.", s: "Les minutes de l'octobre FOMC vont vers un resserrement." },
+    { k: "Crypto", t: "Sorties des ETF bitcoin : 3,47 Md$ en novembre.", s: "Des analystes relient la baisse à la chute des valeurs IA plus qu'à la crypto elle-même." },
+    { k: "IA et tech", t: "Doutes sur la rentabilité des dépenses d'IA. Le PDG de Nvidia a démissionné. AMD −7,72 % après un rapport démenti par la société.", s: "Semi-conducteurs (SMH) −2,62 % jeudi." },
+    { k: "Anthropic", t: "Introduction en Bourse : ouverture à +34 %, clôture à +17,1 % au-dessus du prix d'offre de 83 $.", s: "Source : résumé de marché du 19 nov." },
+    { k: "Énergie", t: "Brent à 91,98 $. Des attaques iraniennes sur des pétroliers sont rapportées.", s: "" },
+    { k: "Inflation", t: "PCE de base attendu à 3,2 % avant la réunion de décembre.", s: "Date de publication non précisée dans mes sources." }
+  ];
+
+  var AGENDA = [
+    { k: "Sam et dim", t: "Marchés traditionnels fermés. Crypto ouverte 24 h sur 24.", s: "" },
+    { k: "Lun 23 nov", t: "Reprise des marchés. Détail des annonces économiques de la semaine non trouvé de façon fiable.", s: "Vérifie sur Investing.com ou TradingView." },
+    { k: "Jeu 26 nov", t: "Thanksgiving : Bourses américaines fermées.", s: "" },
+    { k: "Ven 27 nov", t: "Séance américaine écourtée, clôture à 19 h, heure de Paris.", s: "" },
+    { k: "8 et 9 déc", t: "Réunion de la Fed. Hausse de 25 points de base largement anticipée.", s: "" },
+    { k: "21 déc", t: "Entrée d'Anthropic au Nasdaq-100 attendue d'après la presse financière.", s: "Information rapportée, non confirmée." }
+  ];
+
+  var SOURCES = [
+    ["Prix crypto et or en direct (CoinGecko)", "https://www.coingecko.com"],
+    ["Météo en direct (Open-Meteo)", "https://open-meteo.com"],
+    ["Crypto, 20 nov (Crypto Briefing)", "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-21-crypto-briefing"],
+    ["S&P 500, 19 nov (24/7 Wall St.)", "https://247wallst.com/investing/2026/11/20/the-sp-500-just-had-its-biggest-reversal-since-march-2020/"],
+    ["Dow et Nasdaq, 19 nov (TutorsBot)", "https://tutorsbot.com/blog/stock-market-sell-off-dow-november-20-2026"],
+    ["Marchés mondiaux, 19 nov (Strategitz)", "https://strategitz.substack.com/p/global-markets-close-november-19"],
+    ["Asie, 18 nov (Finanznachrichten)", "https://www.finanznachrichten.de/nachrichten-2026-11/70163323-asian-shares-mixed-despite-nvidia-earnings-beat-020.htm"],
+    ["Or, 17 nov (Pricegold)", "https://pricegold.net/2026/november/17/"],
+    ["NEAR, 15 nov (CoinStats)", "https://coinstats.app/news/a2a436d408d70c13e490215dc07a48ae1ad1a583ae413d22436c1f73dab42933_NEAR-price-slides-under-3-48-percent-below-its-October-high/"],
+    ["Marché américain, 18 nov (StockAnalysis)", "https://stockanalysis.com/market-bullets/2026-11-18/"]
+  ];
+
+  // ---------- État en direct ----------
+  var WX = {};            // météo par ville
+  var WX_AT = null;       // heure du dernier relevé météo réussi
+  var WX_STATE = "loading"; // loading | ok | fail
+  var CG_AT = null;       // heure du dernier relevé des prix réussi
+  var CG_STATE = "loading";
+  var MK_STATE = "loading";
+
+  // ---------- Outils ----------
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function nf(x, d) { return x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function nfs(x, d) { return x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false }); }
+  function pctShow(x) { return (x > 0 ? "+" : x < 0 ? "−" : "") + nf(Math.abs(x), 2) + " %"; }
+  function pctSay(x, d) { return (x < 0 ? "moins " : "plus ") + nfs(Math.abs(x), d) + " pour cent"; }
+  function isNum(x) { return typeof x === "number" && isFinite(x); }
+  function pill(c, lbl) {
+    var p = el("span", "pill");
+    if (c == null) { p.className = "pill na"; p.textContent = "variation n.c."; return p; }
+    p.className = "pill " + (c > 0 ? "up" : c < 0 ? "down" : "na");
+    p.textContent = (c > 0 ? "▲ " : c < 0 ? "▼ " : "") + pctShow(c) + (lbl ? " · " + lbl : "");
+    return p;
+  }
+  function parisNow() {
+    var f = new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    var o = {};
+    f.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function hhmm(d) { return new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d); }
+  function localTime(tz) { try { return new Intl.DateTimeFormat("fr-FR", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); } catch (e) { return ""; } }
+  function parisISO() { return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  function ageDays(iso) { var a = iso.split("-"), b = parisISO().split("-"); return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 864e5); }
+  function shortDate(iso) { var a = iso.split("-"); return new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(Date.UTC(+a[0], +a[1] - 1, +a[2]))).replace(".", ""); }
+  function find(name) { for (var i = 0; i < ASSETS.length; i++) { if (ASSETS[i].name === name) return ASSETS[i]; } return null; }
+
+  // Codes météo (WMO) en français
+  function wxText(code) {
+    var m = { 0: "ciel dégagé", 1: "plutôt dégagé", 2: "partiellement nuageux", 3: "ciel couvert", 45: "brouillard", 48: "brouillard givrant",
+      51: "bruine légère", 53: "bruine", 55: "bruine forte", 56: "bruine verglaçante", 57: "bruine verglaçante forte",
+      61: "pluie faible", 63: "pluie", 65: "forte pluie", 66: "pluie verglaçante", 67: "forte pluie verglaçante",
+      71: "neige faible", 73: "neige", 75: "forte neige", 77: "grains de neige",
+      80: "averses faibles", 81: "averses", 82: "fortes averses", 85: "averses de neige", 86: "fortes averses de neige",
+      95: "orage", 96: "orage avec grêle", 99: "fort orage avec grêle" };
+    return m.hasOwnProperty(code) ? m[code] : "conditions variables";
+  }
+  function tempSay(x) { var r = Math.round(x); return r < 0 ? "moins " + Math.abs(r) : String(r); }
+
+  function getJson(url) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    return fetch(url, { signal: ctl ? ctl.signal : undefined, cache: "no-store" }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  function applyWeather(j) {
+    var arr = Array.isArray(j) ? j : [j];
+    var got = 0;
+    CITIES.forEach(function (c, i) {
+      var o = arr[i];
+      if (!o || !o.current || !isNum(o.current.temperature_2m)) return;
+      var d = o.daily || {};
+      function first(a) { return (a && isNum(a[0])) ? a[0] : null; }
+      WX[c.id] = { temp: o.current.temperature_2m, code: o.current.weather_code, wind: isNum(o.current.wind_speed_10m) ? o.current.wind_speed_10m : null, isDay: isNum(o.current.is_day) ? o.current.is_day : null,
+        min: first(d.temperature_2m_min), max: first(d.temperature_2m_max), rain: first(d.precipitation_probability_max) };
+      got++;
+    });
+    if (!got) throw new Error("no weather");
+    WX_AT = new Date(); WX_STATE = "ok";
+  }
+
+  function applyCrypto(j) {
+    var got = 0;
+    ASSETS.forEach(function (a) {
+      if (!a.cg || !j || !j[a.cg] || !isNum(j[a.cg].usd)) return;
+      a.live = true;
+      a.price = j[a.cg].usd;
+      a.chg = isNum(j[a.cg].usd_24h_change) ? j[a.cg].usd_24h_change : null;
+      a.lbl = "24 h";
+      a.asof = parisISO();
+      got++;
+    });
+    if (!got) throw new Error("no prices");
+    CG_AT = new Date(); CG_STATE = "ok";
+  }
+
+  function applyMarkets(j) {
+    if (!Array.isArray(j)) throw new Error("markets");
+    var got = 0;
+    ASSETS.forEach(function (a) {
+      if (!a.cg) return;
+      for (var i = 0; i < j.length; i++) {
+        if (j[i] && j[i].id === a.cg) {
+          var sp = j[i].sparkline_in_7d && j[i].sparkline_in_7d.price;
+          if (Array.isArray(sp)) { sp = sp.filter(isNum); if (sp.length > 10) a.spark = sp; }
+          a.chg7 = isNum(j[i].price_change_percentage_7d_in_currency) ? j[i].price_change_percentage_7d_in_currency : null;
+          got++;
+        }
+      }
+    });
+    if (!got) throw new Error("no markets");
+    MK_STATE = "ok";
+  }
+
+  // ---------- Rendu ----------
+  function renderClock() {
+    var n;
+    try { n = parisNow(); } catch (e) { return; }
+    $("clock-t").textContent = n.hour + ":" + n.minute;
+    $("clock-d").textContent = n.weekday + " " + n.day + " " + n.month;
+    var wk = /^(samedi|dimanche)/.test(n.weekday.toLowerCase());
+    var t = parseInt(n.hour, 10) * 60 + parseInt(n.minute, 10);
+    var defs = [["Asie", 60, 540], ["Europe", 540, 1050], ["US", 930, 1320]];
+    var box = $("chips");
+    box.textContent = "";
+    defs.forEach(function (d) {
+      var on = !wk && t >= d[1] && t < d[2];
+      var c = el("span", "chip" + (on ? " on" : ""));
+      c.appendChild(el("i"));
+      c.appendChild(document.createTextNode(d[0] + (on ? " ouvert" : " fermé")));
+      box.appendChild(c);
+    });
+    var cr = el("span", "chip on");
+    cr.appendChild(el("i"));
+    cr.appendChild(document.createTextNode("Crypto 24/7"));
+    box.appendChild(cr);
+    var lt = document.querySelectorAll("[data-tz]");
+    for (var i = 0; i < lt.length; i++) { lt[i].textContent = localTime(lt[i].getAttribute("data-tz")) + " sur place"; }
+  }
+
+  function isDayAt(tz) { var h = parseInt(localTime(tz).split(":")[0], 10); return isNum(h) ? (h >= 7 && h < 19) : true; }
+
+  // Icônes météo animées (SVG fixes, aucune donnée externe)
+  function wxIcon(code, day) {
+    var k, a, rays = "";
+    for (k = 0; k < 8; k++) {
+      a = k * Math.PI / 4;
+      rays += '<line x1="' + (24 + Math.sin(a) * 13).toFixed(1) + '" y1="' + (24 - Math.cos(a) * 13).toFixed(1) + '" x2="' + (24 + Math.sin(a) * 18).toFixed(1) + '" y2="' + (24 - Math.cos(a) * 18).toFixed(1) + '"/>';
+    }
+    var SUN = '<g class="spin" stroke="var(--ic-sun)" stroke-width="2.6" stroke-linecap="round">' + rays + '</g><circle cx="24" cy="24" r="8.5" fill="var(--ic-sun)"/>';
+    var MOON = '<path class="pulse" d="M32 8A18 18 0 1 0 40 32A14 14 0 0 1 32 8Z" fill="var(--ic-moon)"/><circle cx="38" cy="12" r="1.3" fill="var(--ic-moon)"/><circle cx="43" cy="21" r="1" fill="var(--ic-moon)"/>';
+    var CLOUD = '<path class="drift" d="M16 34h18a8 8 0 0 0 .8-15.96A11 11 0 0 0 13.6 21 7 7 0 0 0 16 34z" fill="var(--ic-cloud)"/>';
+    function cl(dy) { return '<g transform="translate(0 ' + dy + ')">' + CLOUD + '</g>'; }
+    var inner;
+    if (code === 0 || code === 1) inner = day ? SUN : MOON;
+    else if (code === 2) inner = (day ? '<g transform="translate(2 -1) scale(.62)">' + SUN + '</g>' : '<g transform="translate(-2 -4) scale(.78)">' + MOON + '</g>') + '<g transform="translate(3 5)">' + CLOUD + '</g>';
+    else if (code === 45 || code === 48) inner = cl(-6) + '<g stroke="var(--ic-cloud)" stroke-width="2.4" stroke-linecap="round"><line class="drift" x1="12" y1="34" x2="36" y2="34"/><line class="drift" style="animation-delay:-1.5s" x1="15" y1="39" x2="39" y2="39"/><line class="drift" style="animation-delay:-3s" x1="12" y1="44" x2="32" y2="44"/></g>';
+    else if ((code >= 71 && code <= 77) || code === 85 || code === 86) inner = cl(-6) + '<g fill="var(--ic-snow)"><circle class="flake" cx="18" cy="38" r="1.9"/><circle class="flake" style="animation-delay:-.9s" cx="25" cy="41" r="1.9"/><circle class="flake" style="animation-delay:-1.7s" cx="32" cy="38" r="1.9"/></g>';
+    else if (code >= 95) inner = cl(-6) + '<path class="bolt" d="M26 29l-6 9h4.5l-2 6.5 8-11h-5z" fill="var(--ic-bolt)"/>';
+    else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) inner = cl(-6) + '<g stroke="var(--ic-rain)" stroke-width="2.4" stroke-linecap="round"><line class="drop" x1="19" y1="35" x2="17" y2="40"/><line class="drop" style="animation-delay:-.4s" x1="26" y1="36" x2="24" y2="41"/><line class="drop" style="animation-delay:-.8s" x1="33" y1="35" x2="31" y2="40"/></g>';
+    else inner = cl(0);
+    return '<svg class="wx-ic" viewBox="0 0 48 48" aria-hidden="true">' + inner + '</svg>';
+  }
+
+  function renderWeather() {
+    var box = $("wx-list");
+    box.textContent = "";
+    CITIES.forEach(function (c) {
+      var w = WX[c.id];
+      var night;
+      if (c.id === "pole") night = true; // nuit polaire en novembre
+      else if (w && w.isDay != null) night = !w.isDay;
+      else night = !isDayAt(c.tz);
+      var row = el("div", "wx-row " + (night ? "night" : "day") + (c.id === "pole" ? " aurora" : ""));
+      var ic = el("span", "wx-ic-box");
+      ic.innerHTML = wxIcon(w ? w.code : null, !night);
+      row.appendChild(ic);
+      var nm = el("div", "wx-name");
+      nm.appendChild(el("b", "", c.name));
+      var sub = el("span", "", c.sub);
+      nm.appendChild(sub);
+      if (c.id !== "pole") { var lt = el("span", "", localTime(c.tz) + " sur place"); lt.setAttribute("data-tz", c.tz); nm.appendChild(lt); }
+      row.appendChild(nm);
+      if (w) {
+        row.appendChild(el("div", "wx-temp", Math.round(w.temp) + "°"));
+        var parts = [wxText(w.code)];
+        if (w.min != null && w.max != null) parts.push(Math.round(w.min) + "° / " + Math.round(w.max) + "°");
+        if (w.rain != null) parts.push("pluie " + Math.round(w.rain) + " %");
+        if (w.wind != null) parts.push("vent " + Math.round(w.wind) + " km/h");
+        var d = parts.join(" · ");
+        row.appendChild(el("div", "wx-desc", d.charAt(0).toUpperCase() + d.slice(1)));
+      } else {
+        row.appendChild(el("div", "wx-temp nc", WX_STATE === "loading" ? "…" : "n.c."));
+        row.appendChild(el("div", "wx-desc", WX_STATE === "loading" ? "Chargement de la météo…" : "Météo indisponible pour le moment."));
+      }
+      box.appendChild(row);
+    });
+    var f = $("wx-foot");
+    if (WX_STATE === "ok" && WX_AT) f.textContent = "Source Open-Meteo, relevé à " + hhmm(WX_AT) + " (heure de Paris).";
+    else if (WX_STATE === "fail") f.textContent = "Impossible de joindre le service météo. Vérifie ta connexion puis touche Actualiser.";
+    else f.textContent = "Chargement…";
+  }
+
+  function renderFresh() {
+    var g = $("fresh-grid");
+    g.textContent = "";
+    function add(label, val) { var s = el("span"); s.appendChild(document.createTextNode(label + " ")); s.appendChild(el("b", "", val)); g.appendChild(s); }
+    var cryptoLive = CG_STATE === "ok" && CG_AT;
+    add("Crypto", cryptoLive ? "direct " + hhmm(CG_AT) : "20 nov");
+    add("Or", cryptoLive ? "direct (PAXG)" : "17 nov");
+    add("Météo", WX_STATE === "ok" && WX_AT ? "direct " + hhmm(WX_AT) : "n.c.");
+    add("Actions US", "19 nov");
+    add("Asie", "18 nov");
+    if (!cryptoLive) add("NEAR", "15 nov");
+    $("fresh-text").textContent = cryptoLive
+      ? "Prix crypto, or (via PAXG) et météo en direct. Indices, actions et actualités : dates indiquées."
+      : "Prix en direct indisponibles : dernières valeurs connues, avec leurs dates.";
+  }
+
+  function renderAssets() {
+    var box = $("assets");
+    box.textContent = "";
+    ASSETS.forEach(function (a) {
+      var c = el("article", "card asset" + (a.wide ? " wide" : "") + (a.chg > 0 ? " up" : a.chg < 0 ? " down" : ""));
+      var h = el("div", "a-head");
+      h.appendChild(el("span", "a-name", a.name));
+      if (a.sym) h.appendChild(el("span", "a-sym", a.sym));
+      c.appendChild(h);
+      c.appendChild(el("div", "a-price" + (a.price == null ? " nc" : ""), a.price == null ? "n.c." : nf(a.price, a.d) + (a.cur ? " " + a.cur : "")));
+      var m = el("div", "a-meta");
+      m.appendChild(pill(a.chg, a.lbl));
+      if (a.live && CG_AT) {
+        m.appendChild(el("span", "liveTag", "direct"));
+        m.appendChild(el("span", "", hhmm(CG_AT)));
+      } else if (a.asof) {
+        m.appendChild(el("span", "", shortDate(a.asof)));
+        if (ageDays(a.asof) >= 3) m.appendChild(el("span", "stale", "ancien"));
+      }
+      c.appendChild(m);
+      if (a.spark) {
+        var sw = el("div", "a-spark");
+        sw.style.color = (a.chg7 == null ? a.chg : a.chg7) < 0 ? "var(--down)" : "var(--up)";
+        sw.appendChild(sparkEl(a.spark));
+        if (a.chg7 != null) sw.appendChild(pill(a.chg7, "7 j"));
+        c.appendChild(sw);
+      }
+      var note = a.note;
+      if (a.live) {
+        if (a.liveNote !== undefined) note = a.liveNote;
+        else if (a.noteDate && a.note) note = "Note du " + a.noteDate + " : " + a.note;
+      }
+      if (note) c.appendChild(el("p", "a-note", note));
+      box.appendChild(c);
+    });
+  }
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sparkEl(arr) {
+    var n = arr.length, step = Math.max(1, Math.floor(n / 56)), pts = [];
+    for (var i = 0; i < n; i += step) pts.push(arr[i]);
+    if (pts[pts.length - 1] !== arr[n - 1]) pts.push(arr[n - 1]);
+    var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = (mx - mn) || 1;
+    var d = pts.map(function (v, i) { return (i ? "L" : "M") + (i / (pts.length - 1) * 100).toFixed(2) + " " + (28 - (v - mn) / rg * 26).toFixed(2); }).join(" ");
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("class", "spark"); svg.setAttribute("viewBox", "0 0 100 30"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    var area = document.createElementNS(SVGNS, "path"); area.setAttribute("class", "ar"); area.setAttribute("d", d + " L100 30 L0 30 Z");
+    var line = document.createElementNS(SVGNS, "path"); line.setAttribute("class", "ln"); line.setAttribute("d", d);
+    svg.appendChild(area); svg.appendChild(line);
+    return svg;
+  }
+
+  function updateScan() {
+    var t = $("scan-txt"), k = 0;
+    for (var id in SCAN) k++;
+    if (scanning) t.textContent = "Radar · analyse " + k + "/5";
+    else if (k) t.textContent = "Radar actif · " + k + "/5 actifs · 4 h" + (scanAt ? " · " + hhmm(new Date(scanAt)) : "");
+    else t.textContent = "Radar en attente · connexion requise";
+  }
+
+  function renderHeat() {
+    updateScan();
+    var box = $("heat");
+    box.textContent = "";
+    ASSETS.forEach(function (a) {
+      if (!a.cg) return;
+      var b = el("button", "tile" + (a.chg > 0 ? " up" : a.chg < 0 ? " down" : ""));
+      b.type = "button";
+      var k = a.chg == null ? 0 : Math.min(42, 8 + Math.abs(a.chg) * 6);
+      b.style.backgroundImage = "linear-gradient(135deg, color-mix(in srgb, var(" + (a.chg < 0 ? "--down" : "--up") + ") " + k + "%, transparent), transparent 80%)";
+      var nm = el("div", "t-name", a.name === "Or" ? "Or" : a.name);
+      nm.appendChild(el("span", "", a.name === "Or" ? "PAXG" : a.sym));
+      b.appendChild(nm);
+      b.appendChild(el("div", "t-price", nf(a.price, a.d) + " $"));
+      if (a.chg != null) { var tb = el("div", "t-bar"); var ti = el("i", a.chg < 0 ? "down" : "up"); ti.style.width = Math.max(4, Math.min(100, Math.abs(a.chg) * 12)) + "%"; tb.appendChild(ti); b.appendChild(tb); }
+      var r = el("div", "t-row");
+      r.appendChild(pill(a.chg, a.lbl));
+      r.appendChild(a.chg7 != null ? pill(a.chg7, "7 j") : el("span", "", "7 j n.c."));
+      b.appendChild(r);
+      var sc = SCAN[a.cg], nr = sc ? nearestOB(sc.an, a.price) : null;
+      if (nr) {
+        b.appendChild(el("div", "t-ob", (nr.ob.dir === 1 ? "▲ OB " : "▼ OB ") + nf(Math.abs(nr.dist), 1) + " % " + (nr.dist > 0 ? "au-dessus" : "dessous") + " · " + nr.ob.score + "/5"));
+        if (Math.abs(nr.dist) <= 3) b.classList.add("near");
+      }
+      b.addEventListener("click", function () { selectAsset(a.cg, true); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderSessions() {
+    var box = $("sessions");
+    SESSIONS.forEach(function (s) {
+      var c = el("article", "card sess wide asset");
+      c.appendChild(el("h3", "", s.title));
+      c.appendChild(el("p", "when", s.when));
+      var ul = el("ul", "idx");
+      s.items.forEach(function (i) {
+        var li = el("li");
+        var l = el("span");
+        l.appendChild(document.createTextNode(i.n));
+        if (i.lv) l.appendChild(el("span", "lv", i.lv));
+        li.appendChild(l);
+        li.appendChild(pill(i.c));
+        ul.appendChild(li);
+      });
+      c.appendChild(ul);
+      if (s.extra) c.appendChild(el("p", "a-note", s.extra));
+      box.appendChild(c);
+    });
+  }
+
+  function renderRows(id, items) {
+    var host = $(id);
+    items.forEach(function (i) {
+      var row = el(id === "key" ? "div" : "li");
+      row.appendChild(el("span", "k", i.k));
+      var v = el("div", "v");
+      v.appendChild(document.createTextNode(i.t));
+      if (i.s) v.appendChild(el("small", "", i.s));
+      row.appendChild(v);
+      host.appendChild(row);
+    });
+  }
+
+  function renderSources() {
+    var ul = $("sources");
+    SOURCES.forEach(function (s) {
+      var li = el("li");
+      var a = el("a", "", s[0]);
+      a.href = s[1]; a.target = "_blank"; a.rel = "noopener";
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  function updateMood() {
+    var b = find("Bitcoin");
+    orb.mood = (b && isNum(b.chg)) ? Math.max(-1, Math.min(1, b.chg / 6)) : 0;
+  }
+  function renderAll() { renderWeather(); renderFresh(); renderAssets(); renderClock(); updateMood(); renderHeat(); }
+
+  // ---------- Texte du debrief : météo des villes d'abord, puis crypto et marchés ----------
+  function weatherSentence(c, w) {
+    var s = c.say + " : " + tempSay(w.temp) + " degrés, " + wxText(w.code) + ".";
+    if (w.min != null && w.max != null) s += " Minimum " + tempSay(w.min) + ", maximum " + tempSay(w.max) + ".";
+    if (w.rain != null) s += " Risque de précipitations, " + Math.round(w.rain) + " pour cent.";
+    return s;
+  }
+
+  var CHAPS = [["meteo", "Météo"], ["crypto", "Crypto"], ["wall", "Wall St."], ["asie", "Asie"], ["agenda", "Agenda"]];
+  var LINE_CH = [], LINE_TT = [];
+
+  function buildLines() {
+    var n = parisNow();
+    var hr = parseInt(n.hour, 10);
+    var wk = /^(samedi|dimanche)/.test(n.weekday.toLowerCase());
+    var L = [], C = [], T = [];
+    function add(text, ch, title) { L.push(text); C.push(ch); T.push(title); }
+    add((hr < 18 ? "Bonjour" : "Bonsoir") + " Diego. Voici ton debrief du " + n.weekday + " " + n.day + " " + n.month + ". On commence par la météo.", "meteo", "Météo");
+
+    // 1. Météo, Perpignan d'abord
+    var any = false;
+    CITIES.forEach(function (c) { var w = WX[c.id]; if (w) { any = true; add(weatherSentence(c, w), "meteo", "Météo · " + c.name); } });
+    if (!any) add("Je n'ai pas pu récupérer la météo : il faut une connexion Internet.", "meteo", "Météo");
+
+    // 2. Fraîcheur, puis crypto et le reste
+    var live = CG_STATE === "ok" && CG_AT;
+    if (wk) add("Les marchés traditionnels sont fermés ce week-end. Seule la crypto continue de coter.", "crypto", "Marchés");
+    if (live) add("Passons aux marchés. Les prix crypto et l'or sont en direct, relevés à " + hhmm(CG_AT).replace(":", " heures ") + ". Les indices et les actions datent du 19 novembre au plus tard.", "crypto", "Marchés");
+    else add("Passons aux marchés. Attention, ce ne sont pas des prix en temps réel. Crypto : vendredi 20 novembre. Actions américaines : jeudi 19. Asie : mercredi 18. Or : mardi 17. NEAR : dimanche 15.", "crypto", "Marchés");
+
+    var btc = find("Bitcoin"), eth = find("Ethereum"), sol = find("Solana"), near = find("NEAR"), gold = find("Or");
+    function px(a) { return nfs(a.price, a.d); }
+    function chgSay(a, tail) { return a.chg == null ? "" : ", " + pctSay(a.chg, 1) + (tail || ""); }
+
+    if (live && btc.live) {
+      add("Bitcoin, " + px(btc) + " dollars" + chgSay(btc, " sur 24 heures") + ".", "crypto", "Bitcoin");
+      add("Au 20 novembre, il était passé sous la barre des 60000 dollars, son niveau le plus bas depuis septembre 2024. Les ETF bitcoin ont enregistré 582 millions de dollars de sorties le 19, près de 3,5 milliards sur novembre.", "crypto", "Bitcoin · contexte");
+    } else {
+      add("Bitcoin passe sous la barre des 60000 dollars et cote environ 58980, moins 5,4 pour cent sur 24 heures. Plus bas du jour à 57778, le niveau le plus bas depuis septembre 2024. Les ETF bitcoin ont enregistré 582 millions de dollars de sorties le 19, près de 3,5 milliards sur novembre.", "crypto", "Bitcoin");
+    }
+    if (live && eth.live && sol.live) {
+      var t = "Ethereum, " + px(eth) + " dollars" + chgSay(eth) + ". Solana, " + px(sol) + " dollars" + chgSay(sol) + ".";
+      t += near.live ? " NEAR, " + px(near) + " dollars" + chgSay(near) + "." : " NEAR : dernier prix vérifié 3,13 dollars le 15 novembre, ancien.";
+      add(t, "crypto", "Ethereum · Solana · NEAR");
+    } else {
+      add("Ethereum, 1618 dollars, moins 7,8 pour cent. Solana, 68,94 dollars, moins 5,65 pour cent. NEAR : dernier prix vérifié 3,13 dollars le 15 novembre. C'est ancien, le prix est probablement plus bas aujourd'hui.", "crypto", "Ethereum · Solana · NEAR");
+    }
+    if (live && gold.live) add("L'or, via le jeton PAXG, " + px(gold) + " dollars l'once" + chgSay(gold, " sur 24 heures") + ".", "crypto", "Or");
+    else add("L'or, 3785 dollars l'once au 17 novembre, moins 2,5 pour cent ce jour-là. Donnée ancienne.", "crypto", "Or");
+
+    // Order blocks et OTE (bougies de 4 heures sur 30 jours)
+    var obB = obSay("bitcoin", true);
+    if (obB) add("Analyse order block du Bitcoin, bougies de 4 heures. " + obB + " Ce sont des repères automatiques, pas un signal.", "crypto", "Bitcoin · order blocks");
+    var oth = [];
+    [["ethereum", "Ethereum"], ["solana", "Solana"], ["near", "NEAR"], ["pax-gold", "L'or"]].forEach(function (x) { var z = obSay(x[0], false); if (z) oth.push(x[1] + " : " + z); });
+    if (oth.length) add("Order blocks sur les autres actifs. " + oth.join(" "), "crypto", "Order blocks · autres actifs");
+
+    add("Wall Street, jeudi 19 : le S&P 500 termine à 7176, moins 2 pour cent, sixième baisse d'affilée, après une ouverture en hausse. Nasdaq moins 2,25. Dow Jones moins 2,19, sous les 50000 points pour la première fois depuis juin. Le VIX est à 28,4.", "wall", "Wall Street");
+    add("Les moteurs : le doute sur la rentabilité de l'IA, la démission du PDG de Nvidia, AMD en baisse de près de 8 pour cent, et une Fed donnée à 94 à 96 pour cent de chances de relever ses taux de 25 points de base en décembre. Le taux américain à 10 ans est à 5,04.", "wall", "Wall Street · moteurs");
+    add("Asie, clôtures du 18 novembre : Nikkei plus 0,3, Hang Seng moins 0,9, Kospi plus 2. Je n'ai pas de clôtures européennes fiables, seulement des ETF : Allemagne moins 2, France moins 1,3.", "asie", "Asie et Europe");
+    add("Je n'ai pas de chiffre fiable pour le MSCI World ni pour le MSCI China.", "asie", "MSCI");
+    add("À venir : les marchés rouvrent lundi. Jeudi 26, Thanksgiving, Bourses américaines fermées, et séance écourtée vendredi. Réunion de la Fed les 8 et 9 décembre. Pour le détail des annonces économiques, vérifie Investing point com ou TradingView.", "agenda", "À venir");
+    add("Ceci est de l'information de marché, pas un conseil d'investissement. " + (hr < 18 ? "Bonne journée" : "Bonne soirée") + " Diego.", "agenda", "Fin du debrief");
+    LINE_CH = C; LINE_TT = T;
+    return L;
+  }
+
+  var LINES = [];
+  var linesEl = $("lines"), chapEl = $("chap"), progEl = $("prog"), chapsEl = $("chaps");
+  var state = "idle", idx = 0, token = 0, rate = 1, pitch = 1.05, pendingRebuild = false;
+
+  function rebuildLines() {
+    if (state !== "idle") { pendingRebuild = true; return; }
+    pendingRebuild = false;
+    LINES = buildLines();
+    linesEl.textContent = "";
+    LINES.forEach(function (l) { linesEl.appendChild(el("li", "", l)); });
+  }
+
+  // ---------- Voix ----------
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var frVoices = [], voiceKey = "auto";
+  var FEMALE = /(denise|eloise|éloïse|hortense|julie|amélie|amelie|marie|audrey|aurélie|aurelie|céline|celine|virginie|léa|lea|claire|sophie|chloé|chloe|brigitte|female|femme|fr-fr-x-fra|fr-fr-x-frc|fr-fr-x-vlf)/i;
+  var MALE = /(henri|paul|thomas|claude|antoine|guillaume|mathieu|nicolas|jean|pierre|luca|rémy|remy|male|homme|fr-fr-x-frb|fr-fr-x-frd)/i;
+  function vKey(v) { return (v.voiceURI || v.name) + "|" + v.lang; }
+  function scoreVoice(v) {
+    var n = (v.name || "") + " " + (v.voiceURI || "");
+    var s = 0;
+    if (/natural|online|neural|premium|enhanced|wavenet/i.test(n)) s += 6;
+    if (FEMALE.test(n) && !/\bmale\b/i.test(n)) s += 4;
+    if (MALE.test(n)) s -= 8;
+    if (/^fr[-_]FR/i.test(v.lang)) s += 2;
+    if (v.localService === false) s += 1;
+    if (/hortense/i.test(n)) s -= 3; // voix ancienne, plus robotique
+    return s;
+  }
+  function loadVoices() {
+    if (!synth) return;
+    var all = synth.getVoices() || [];
+    frVoices = all.filter(function (v) { return /^fr/i.test(v.lang || ""); });
+    frVoices.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+    var sel = $("voice-sel");
+    sel.textContent = "";
+    var auto = el("option", "", frVoices.length ? "Automatique (voix féminine la plus naturelle)" : "Aucune voix française trouvée");
+    auto.value = "auto";
+    sel.appendChild(auto);
+    frVoices.forEach(function (v) {
+      var o = el("option", "", v.name + " (" + v.lang + ")" + (v.localService === false ? " · en ligne" : ""));
+      o.value = vKey(v);
+      sel.appendChild(o);
+    });
+    var found = false;
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === voiceKey) found = true; }
+    sel.value = found ? voiceKey : "auto";
+    if (!found) voiceKey = "auto";
+    var hint = $("voice-hint");
+    hint.textContent = frVoices.length
+      ? "Choisis une voix, touche Tester et garde celle qui sonne le plus naturel. Les voix « en ligne » ou « Natural » sont les meilleures."
+      : "Installe une voix française dans les réglages de synthèse vocale de ton appareil, puis rouvre Orion.";
+  }
+  function currentVoice() {
+    if (!frVoices.length) return null;
+    if (voiceKey !== "auto") { for (var i = 0; i < frVoices.length; i++) { if (vKey(frVoices[i]) === voiceKey) return frVoices[i]; } }
+    return frVoices[0];
+  }
+  function makeUtterance(text) {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    var v = currentVoice();
+    if (v) u.voice = v;
+    u.rate = rate;
+    u.pitch = pitch;
+    return u;
+  }
+
+  // ---------- Lecture ----------
+  var orbBtn = $("orb"), orbLabel = $("orb-label"), stopBtn = $("stop"), statusEl = $("status");
+
+  function ui() {
+    orbLabel.textContent = state === "playing" ? "Pause" : state === "paused" ? "Reprendre" : "Écouter";
+    orbBtn.setAttribute("aria-label", state === "playing" ? "Mettre en pause" : state === "paused" ? "Reprendre le debrief" : "Écouter le debrief à voix haute");
+    stopBtn.disabled = state === "idle";
+    var cur = LINE_CH[Math.min(idx, LINE_CH.length - 1)];
+    if (state === "idle") {
+      if (pendingRebuild) rebuildLines();
+      chapEl.className = "chapnow hintline"; chapEl.textContent = "Touche l'orbe pour écouter ton debrief.";
+      progEl.style.width = "0%";
+    } else {
+      chapEl.className = "chapnow"; chapEl.textContent = LINE_TT[Math.min(idx, LINE_TT.length - 1)] || "";
+      progEl.style.width = Math.round((idx + (state === "playing" ? 0.5 : 0)) / Math.max(1, LINES.length) * 100) + "%";
+    }
+    var tt = state === "idle" ? "" : (LINE_TT[Math.min(idx, LINE_TT.length - 1)] || ""), gf = null;
+    if (tt.indexOf("Météo · ") === 0) { for (var gi = 0; gi < CITIES.length; gi++) { if (tt === "Météo · " + CITIES[gi].name) gf = CITIES[gi]; } }
+    globe.focus(gf);
+    var order = CHAPS.map(function (c) { return c[0]; });
+    var ci = state === "idle" ? -1 : order.indexOf(cur);
+    var bs = chapsEl.children;
+    for (var j = 0; j < bs.length; j++) bs[j].className = j === ci ? "cur" : (ci > -1 && j < ci ? "done" : "");
+    var ls = linesEl.children;
+    for (var i = 0; i < ls.length; i++) ls[i].className = (state !== "idle" && i === idx) ? "cur" : "";
+    orb.state = state;
+    orb.kick();
+  }
+
+  function speakFrom(i) {
+    if (!synth) return;
+    try { synth.cancel(); } catch (e) {}
+    var mine = ++token;
+    idx = i; state = "playing"; ui();
+    (function next() {
+      if (mine !== token) return;
+      if (idx >= LINES.length) { state = "idle"; idx = 0; ui(); return; }
+      var u = makeUtterance(LINES[idx]);
+      u.onend = function () { if (mine !== token) return; idx++; if (idx < LINES.length) ui(); next(); };
+      u.onerror = function (ev) {
+        if (mine !== token) return;
+        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+        state = "idle"; ui();
+        statusEl.textContent = "La voix n'a pas démarré sur cet appareil. Ouvre « Texte du debrief » pour lire.";
+      };
+      try { synth.speak(u); } catch (e) { state = "idle"; ui(); }
+    })();
+  }
+  function halt(keep) { token++; if (synth) { try { synth.cancel(); } catch (e) {} } if (!keep) idx = 0; }
+
+  // Bip et vibration (réglable dans « Apparence »)
+  var fxOn = true;
+  try { fxOn = localStorage.getItem("orion-fx") !== "0"; } catch (e) {}
+  var actx = null;
+  function fx(kind) {
+    if (!fxOn) return;
+    try { if (navigator.vibrate) navigator.vibrate(kind === "start" ? [18, 40, 18] : 12); } catch (e) {}
+    if (kind !== "start") return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === "suspended") actx.resume();
+      var t0 = actx.currentTime, os = actx.createOscillator(), g = actx.createGain();
+      os.type = "sine";
+      os.frequency.setValueAtTime(520, t0);
+      os.frequency.exponentialRampToValueAtTime(1040, t0 + 0.16);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      os.connect(g); g.connect(actx.destination);
+      os.start(t0); os.stop(t0 + 0.24);
+    } catch (e) {}
+  }
+
+  // Pastilles de chapitres : touche-en une pour sauter à ce passage
+  CHAPS.forEach(function (c) {
+    var b = el("button", "", c[1]);
+    b.type = "button";
+    b.setAttribute("data-ch", c[0]);
+    b.addEventListener("click", function () {
+      if (!synth) { statusEl.textContent = "La lecture vocale n'est pas disponible ici."; return; }
+      var i = LINE_CH.indexOf(c[0]);
+      if (i < 0) return;
+      fx("tap"); speakFrom(i);
+    });
+    chapsEl.appendChild(b);
+  });
+
+  orbBtn.addEventListener("click", function () {
+    if (!synth) { statusEl.textContent = "La lecture vocale n'est pas disponible ici. Ouvre « Texte du debrief » pour lire."; return; }
+    if (state === "playing") { fx("tap"); halt(true); state = "paused"; ui(); }
+    else if (state === "paused") { fx("tap"); speakFrom(idx); }
+    else { fx("start"); speakFrom(0); }
+  });
+  stopBtn.addEventListener("click", function () { halt(false); state = "idle"; ui(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
+    b.addEventListener("click", function () {
+      rate = parseFloat(b.getAttribute("data-rate")) || 1;
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if (state === "playing") speakFrom(idx);
+    });
+  });
+  window.addEventListener("pagehide", function () { halt(false); });
+
+  // Réglages de voix mémorisés
+  try { var sv = localStorage.getItem("orion-voice"); if (sv) voiceKey = sv; var sp = parseFloat(localStorage.getItem("orion-pitch")); if (isNum(sp) && sp >= 0.8 && sp <= 1.4) pitch = sp; } catch (e) {}
+  $("pitch").value = String(pitch);
+  $("voice-sel").addEventListener("change", function () {
+    voiceKey = this.value;
+    try { localStorage.setItem("orion-voice", voiceKey); } catch (e) {}
+    if (state === "playing") speakFrom(idx);
+  });
+  $("pitch").addEventListener("input", function () {
+    var p = parseFloat(this.value);
+    if (isNum(p)) { pitch = p; try { localStorage.setItem("orion-pitch", String(p)); } catch (e) {} }
+  });
+  $("voice-test").addEventListener("click", function () {
+    if (!synth) { statusEl.textContent = "La lecture vocale n'est pas disponible ici."; return; }
+    halt(false); state = "idle"; ui();
+    try { synth.speak(makeUtterance("Bonjour Diego, voici ton debrief du jour. On commence par la météo.")); } catch (e) {}
+  });
+
+  if (synth) {
+    loadVoices();
+    if ("onvoiceschanged" in synth) synth.onvoiceschanged = loadVoices;
+    statusEl.textContent = "";
+  } else {
+    statusEl.textContent = "Voix indisponible sur cet appareil. Ouvre « Texte du debrief » pour lire.";
+    $("voice-sel").disabled = true; $("voice-test").disabled = true; $("pitch").disabled = true;
+  }
+
+  // ---------- Orbe (canvas) ----------
+  var orb = (function () {
+    var cv = $("cv"), ctx = cv.getContext ? cv.getContext("2d") : null;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var o = { state: "idle", mood: 0 }, amp = 0.2, W = 0, H = 0, running = false, cols = null, frame = 0;
+    var parts = [];
+    for (var pi = 0; pi < 26; pi++) parts.push({ a: Math.random() * 6.283, r: 1.22 + Math.random() * 0.56, s: (0.12 + Math.random() * 0.35) * (Math.random() < 0.5 ? -1 : 1), z: 0.8 + Math.random() * 1.5, ph: Math.random() * 6.283 });
+    function rgba(hex, a) {
+      var h = (hex || "#38e1ff").trim().replace("#", "");
+      if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
+      var n = parseInt(h, 16);
+      return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+    }
+    function readCols() {
+      var cs = getComputedStyle(document.documentElement);
+      cols = { a: cs.getPropertyValue("--accent"), b: cs.getPropertyValue("--accent-2"), l: cs.getPropertyValue("--line"), up: cs.getPropertyValue("--up"), down: cs.getPropertyValue("--down") };
+    }
+    function size() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width) return false;
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    }
+    function draw(t) {
+      if (!ctx || !W) return;
+      if (!cols || frame % 45 === 0) readCols();
+      frame++;
+      var play = o.state === "playing";
+      var target = play ? 0.55 + 0.4 * Math.abs(Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1)) : o.state === "paused" ? 0.12 : 0.22 + 0.1 * Math.sin(t * 1.2);
+      amp += (target - amp) * 0.12;
+      var cx = W / 2, cy = H / 2, R = W * 0.27;
+      ctx.clearRect(0, 0, W, H);
+      // halo
+      var g = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.9);
+      g.addColorStop(0, rgba(cols.a, 0.34 + amp * 0.2));
+      g.addColorStop(0.55, rgba(cols.b, 0.1));
+      g.addColorStop(1, rgba(cols.a, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      // ambiance : rouge ou vert selon le Bitcoin sur 24 h
+      var mo = Math.abs(o.mood);
+      if (mo > 0.05) {
+        var mc = o.mood > 0 ? cols.up : cols.down;
+        var mg = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.95);
+        mg.addColorStop(0, rgba(mc, 0));
+        mg.addColorStop(0.55, rgba(mc, 0.1 + 0.18 * mo));
+        mg.addColorStop(1, rgba(mc, 0));
+        ctx.fillStyle = mg;
+        ctx.fillRect(0, 0, W, H);
+      }
+      // faisceau de balayage (radar)
+      if (ctx.createConicGradient && !reduce) {
+        var cgr = ctx.createConicGradient(t * (play ? 1.5 : 0.6), cx, cy);
+        cgr.addColorStop(0, rgba(cols.a, 0));
+        cgr.addColorStop(0.11, rgba(cols.a, play ? 0.42 : 0.26));
+        cgr.addColorStop(0.1101, rgba(cols.a, 0));
+        cgr.addColorStop(1, rgba(cols.a, 0));
+        ctx.fillStyle = cgr;
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      // anneau pointillé
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.12);
+      ctx.setLineDash([2, 9]); ctx.lineWidth = 1.5; ctx.strokeStyle = rgba(cols.a, 0.55);
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.62, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      // graduations de cockpit
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * 0.05); ctx.setLineDash([]); ctx.lineWidth = 1;
+      for (var i2 = 0; i2 < 72; i2++) {
+        var a2 = i2 / 72 * Math.PI * 2, big = i2 % 6 === 0, r1 = R * 1.74, r2 = r1 + R * (big ? 0.1 : 0.05);
+        ctx.strokeStyle = rgba(cols.a, big ? 0.75 : 0.35);
+        ctx.beginPath(); ctx.moveTo(Math.cos(a2) * r1, Math.sin(a2) * r1); ctx.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2); ctx.stroke();
+      }
+      ctx.restore();
+      // arcs
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * 0.3); ctx.setLineDash([]); ctx.lineWidth = 2.5; ctx.strokeStyle = rgba(cols.b, 0.8);
+      for (var k = 0; k < 3; k++) { var s = k * (Math.PI * 2 / 3); ctx.beginPath(); ctx.arc(0, 0, R * 1.36, s, s + 1.0); ctx.stroke(); }
+      ctx.restore();
+      // particules en orbite
+      for (var k2 = 0; k2 < parts.length; k2++) {
+        var p = parts[k2];
+        var pa = p.a + t * p.s * (play ? 2.4 : 1);
+        var pr = R * (p.r + (play ? amp * 0.07 * Math.sin(t * 3 + p.ph) : 0));
+        if (pr > R * 1.8) pr = R * 1.8;
+        ctx.fillStyle = rgba(k2 % 2 ? cols.b : cols.a, 0.3 + 0.6 * Math.abs(Math.sin(t * 1.4 + p.ph)));
+        ctx.beginPath(); ctx.arc(cx + Math.cos(pa) * pr, cy + Math.sin(pa) * pr, p.z, 0, 6.283); ctx.fill();
+      }
+      // onde vocale
+      ctx.save(); ctx.translate(cx, cy); ctx.lineWidth = 2; ctx.setLineDash([]);
+      var grad = ctx.createLinearGradient(-R, -R, R, R);
+      grad.addColorStop(0, rgba(cols.a, 1)); grad.addColorStop(1, rgba(cols.b, 1));
+      ctx.strokeStyle = grad;
+      ctx.beginPath();
+      for (var i = 0; i <= 120; i++) {
+        var th = i / 120 * Math.PI * 2;
+        var rr = R * (1.08 + amp * 0.16 * Math.sin(th * 7 + t * 3.2) + amp * 0.08 * Math.sin(th * 13 - t * 2.1));
+        var x = Math.cos(th) * rr, y = Math.sin(th) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.stroke(); ctx.restore();
+      // cœur
+      var cr = R * (0.86 + 0.06 * amp * Math.sin(t * 4));
+      var cg = ctx.createRadialGradient(cx - cr * 0.25, cy - cr * 0.3, cr * 0.1, cx, cy, cr);
+      cg.addColorStop(0, rgba(cols.a, 0.95)); cg.addColorStop(0.6, rgba(cols.b, 0.55)); cg.addColorStop(1, rgba(cols.a, 0.12));
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(cols.a, 0.9);
+      ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.stroke();
+    }
+    function loop(ms) {
+      if (!running) return;
+      draw(ms / 1000);
+      requestAnimationFrame(loop);
+    }
+    o.kick = function () {
+      if (!ctx) return;
+      if (!size() && !W) return;
+      if (reduce) { amp = o.state === "playing" ? 0.6 : 0.2; draw(0); return; }
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    };
+    o.resize = function () { if (ctx && size()) { if (reduce) draw(0); } };
+    o.pause = function () { running = false; };
+    o.recolor = function () { cols = null; if (reduce && W) draw(0); };
+    window.addEventListener("resize", function () { o.resize(); });
+    return o;
+  })();
+
+  // ---------- Globe des villes ----------
+  var globe = (function () {
+    var cv = $("globe"), ctx = cv.getContext ? cv.getContext("2d") : null;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var D = Math.PI / 180, W = 0, H = 0, running = false, cols = null, frame = 0, last = 0;
+    var lon0 = 8, lat0 = 20, tLon = null, tLat = null, focusId = null;
+    var MASK = "00000000000000000000000000000000000000000000000000000000000000000003fffffe000000001000000000000231cffff800d00000000000000000038f807ff8000001007fc0340000003fb3e03ff000000617fffe3c0007fdfb45b81fe0003f00d7fffffff7effffffe1a3f0e00ff3fffffffffff17fffffc081c0003dfffffffffffff0fe7fff03a000003c3ffffffffff300180fffc3f0000209fffffffffc0c000007fffbf800051fffffffffff08000007fffff000037fffffffffff00000003ffffcc0001ffffffffffff00000001ffffe00000f7df7ffffffd00000001ffff0000078b937fffffe000000001fffe000007057f3ffffe2000000001fffe000000f00fffffff26000000007ffc000007f00fffffff10000000007fd8000007ffff7fffff80000000003f0000001fffefbfffff00000000000e0000001ffff7e3fffe8000000000072200003ffff7f1f9f0000000000003e200001ffffbe0f1e08000000000007000003ffffb8060708000000000001000001ffffc0060300000000000000df0000fffff80000000000000000003f8000f3fff00004000000000000003fe00001fff00008600000000000007fe00001ffc00006e00000000000007ffe0001ff80000268e200000000007fff0000ff800001003800000000003fff0000ff800000001400000000003ffe00007f80000000d000000000001ffe0000ffc80000039000000000000ffe0000ff10000007f8010000000007fc0000ff1000001ffc000000000007f800007f1000003ffe00000000000ff000007e0000003ffe00000000000fe000003c0000003ffe00000000000fc0000038000000187e00000000000f80000000000000003c00000000000e00000000000000000002000000001c00000000000000000804000000001c00000000000000000008000000001c00000000000000000000000000001800000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000020002000000000000000e000000013fe3ffffff00000000201b0000ffffffeffffffff80003ff5ffe0003ffffffffffffffe001ffffffe008ffffffffffffffffe0003ffffff800ffffffffffffffff80103ffffffffffffffffffffffffff8ffffffffffffffffffffffffffffff";
+    var land = [];
+    (function () {
+      var COLS = 120, ROWS = 59, STEP = 3, HEX = 30;
+      for (var r = 0; r < ROWS; r++) {
+        var lat = 87 - r * STEP, row = MASK.slice(r * HEX, (r + 1) * HEX), bits = "";
+        for (var h = 0; h < row.length; h++) bits += ("000" + parseInt(row.charAt(h), 16).toString(2)).slice(-4);
+        var k = Math.max(1, Math.min(8, Math.round(1 / Math.max(0.12, Math.cos(lat * D)))));
+        for (var c = 0; c < COLS; c += k) {
+          if (bits.charAt(c) === "1") land.push({ sp: Math.sin(lat * D), cp: Math.cos(lat * D), lo: (-180 + c * STEP + STEP / 2) * D });
+        }
+      }
+    })();
+    function rgba(hex, a) {
+      var h = (hex || "#38e1ff").trim().replace("#", "");
+      if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
+      var n = parseInt(h, 16);
+      return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+    }
+    function readCols() {
+      var cs = getComputedStyle(document.documentElement);
+      cols = { a: cs.getPropertyValue("--accent"), b: cs.getPropertyValue("--accent-2"), f: cs.getPropertyValue("--fg") };
+    }
+    function size() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width) return false;
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    }
+    function draw(t) {
+      if (!ctx || !W) return;
+      if (!cols || frame % 60 === 0) readCols();
+      frame++;
+      var dt = last ? Math.min(0.1, t - last) : 0; last = t;
+      if (!reduce) {
+        if (tLon != null) {
+          var dl = ((tLon - lon0 + 540) % 360) - 180, e = Math.min(1, dt * 2.4);
+          lon0 += dl * e; lat0 += (tLat - lat0) * e;
+        } else { lon0 += dt * 9; lat0 += (20 - lat0) * Math.min(1, dt * 1.5); }
+        lon0 = ((lon0 + 540) % 360) - 180;
+      }
+      var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42, p0 = lat0 * D, l0 = lon0 * D;
+      var sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+      ctx.clearRect(0, 0, W, H);
+      var gl = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.4);
+      gl.addColorStop(0, rgba(cols.a, 0.22)); gl.addColorStop(1, rgba(cols.a, 0));
+      ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+      var bg = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
+      bg.addColorStop(0, rgba(cols.a, 0.12)); bg.addColorStop(1, rgba(cols.b, 0.04));
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = rgba(cols.a, 0.65); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+      // projection
+      function pj(sp, cp, lo) {
+        var dl2 = lo - l0, cl = Math.cos(dl2);
+        return { x: cx + R * cp * Math.sin(dl2), y: cy - R * (cp0 * sp - sp0 * cp * cl), c: sp0 * sp + cp0 * cp * cl };
+      }
+      // graticule
+      ctx.lineWidth = 0.6; ctx.strokeStyle = rgba(cols.a, 0.22);
+      var la, lo2, a, b;
+      for (lo2 = -180; lo2 < 180; lo2 += 30) {
+        ctx.beginPath(); a = null;
+        for (la = -90; la <= 90; la += 6) { b = pj(Math.sin(la * D), Math.cos(la * D), lo2 * D); if (a && a.c > 0 && b.c > 0) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); } a = b; }
+        ctx.stroke();
+      }
+      for (la = -60; la <= 60; la += 30) {
+        ctx.beginPath(); a = null;
+        for (lo2 = -180; lo2 <= 180; lo2 += 6) { b = pj(Math.sin(la * D), Math.cos(la * D), lo2 * D); if (a && a.c > 0 && b.c > 0) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); } a = b; }
+        ctx.stroke();
+      }
+      // continents en points
+      ctx.fillStyle = cols.a.trim();
+      for (var i = 0; i < land.length; i++) {
+        var q = pj(land[i].sp, land[i].cp, land[i].lo);
+        if (q.c <= 0) continue;
+        ctx.globalAlpha = 0.25 + 0.7 * q.c;
+        ctx.fillRect(q.x - 0.9, q.y - 0.9, 1.8, 1.8);
+      }
+      ctx.globalAlpha = 1;
+      // villes
+      ctx.font = "600 10px ui-monospace, Menlo, Consolas, monospace";
+      for (var k = 0; k < CITIES.length; k++) {
+        var c = CITIES[k], pc = pj(Math.sin(c.lat * D), Math.cos(c.lat * D), c.lon * D);
+        if (pc.c < 0.04) continue;
+        var on = focusId === c.id, pulse = 4 + 3 * (0.5 + 0.5 * Math.sin(t * 3 + k));
+        ctx.strokeStyle = rgba(cols.b, on ? 0.95 : 0.6); ctx.lineWidth = on ? 1.8 : 1.2;
+        ctx.beginPath(); ctx.arc(pc.x, pc.y, on ? pulse + 3 : pulse, 0, 6.2832); ctx.stroke();
+        ctx.fillStyle = on ? cols.f.trim() : cols.b.trim();
+        ctx.beginPath(); ctx.arc(pc.x, pc.y, on ? 3.6 : 2.8, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = on ? cols.f.trim() : rgba(cols.f, 0.8);
+        var lbl = c.id === "noumea" ? "Nouméa" : c.name, tw = ctx.measureText(lbl).width, tx = pc.x + 9;
+        if (tx + tw > W - 4) tx = pc.x - 9 - tw;
+        ctx.fillText(lbl, tx, pc.y + 3.5);
+      }
+    }
+    function loop(ms) { if (!running) return; draw(ms / 1000); requestAnimationFrame(loop); }
+    var o = {};
+    o.kick = function () {
+      if (!ctx) return;
+      if (!size() && !W) return;
+      if (reduce) { draw(0); return; }
+      if (!running) { running = true; last = 0; requestAnimationFrame(loop); }
+    };
+    o.resize = function () { if (ctx && size() && reduce) draw(0); };
+    o.pause = function () { running = false; };
+    o.focus = function (c) {
+      var id = c ? c.id : null;
+      if (id === focusId) return;
+      focusId = id;
+      if (c) { tLon = c.lon; tLat = Math.max(-45, Math.min(72, c.lat)); } else { tLon = null; tLat = null; }
+      if (reduce && c) { lon0 = tLon; lat0 = tLat; draw(0); } else if (reduce) { draw(0); }
+    };
+    window.addEventListener("resize", function () { o.resize(); });
+    return o;
+  })();
+
+  // ---------- Onglet Trading : bougies ----------
+  var TR = { asset: "bitcoin", days: 30, show: { ob: true, fvg: true, bos: true, ote: true, mit: false, line: false } };
+  var SCAN = {}, scanAt = 0, scanning = false, chartAn = null;
+  var OHLC = {}, chartData = null, chartState = "idle", chartStarted = false, hover = -1, geom = null, hoverTimer = null;
+  var PERIODS = [[1, "1 J", "30 min"], [7, "7 J", "4 h"], [30, "30 J", "4 h"], [90, "90 J", "4 jours"], [365, "1 an", "4 jours"]];
+  function fmtP(x) { return nf(x, x >= 1000 ? 0 : x >= 10 ? 2 : 3); }
+  function fmtT(ts, days) {
+    try { return new Intl.DateTimeFormat("fr-FR", days <= 1 ? { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" } : { timeZone: TZ, day: "2-digit", month: "2-digit" }).format(new Date(ts)); } catch (e) { return ""; }
+  }
+  function fmtFull(ts) {
+    try { return new Intl.DateTimeFormat("fr-FR", { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ts)); } catch (e) { return ""; }
+  }
+  function assetName(id) { for (var i = 0; i < ASSETS.length; i++) { if (ASSETS[i].cg === id) return ASSETS[i].name === "Or" ? "Or (PAXG)" : ASSETS[i].name; } return id; }
+
+  // ---------- Analyse : order blocks, FVG, BOS, OTE (règles mécaniques) ----------
+  function analyze(d) {
+    var n = d.length, K = 2, i, j, k;
+    if (n < 12) return null;
+    var sum = 0;
+    for (i = 0; i < n; i++) sum += Math.abs(d[i][4] - d[i][1]);
+    var avg = sum / n || 1e-9;
+    var swH = [], swL = [];
+    for (i = K; i < n - K; i++) {
+      var isH = true, isL = true;
+      for (j = 1; j <= K; j++) {
+        if (!(d[i][2] > d[i - j][2] && d[i][2] > d[i + j][2])) isH = false;
+        if (!(d[i][3] < d[i - j][3] && d[i][3] < d[i + j][3])) isL = false;
+      }
+      if (isH) swH.push({ i: i, p: d[i][2], broken: false });
+      if (isL) swL.push({ i: i, p: d[i][3], broken: false });
+    }
+    var obs = [], fvgs = [], bos = [], seen = {}, curH = null, curL = null, hP = 0, lP = 0;
+    function maxBody(a, b) { var m = 0; for (var q = a; q <= b; q++) m = Math.max(m, Math.abs(d[q][4] - d[q][1])); return m; }
+    for (i = K; i < n; i++) {
+      while (hP < swH.length && swH[hP].i + K <= i) curH = swH[hP++];
+      while (lP < swL.length && swL[lP].i + K <= i) curL = swL[lP++];
+      var cl = d[i][4], m, oc, key, mb, ob, t, f, g;
+      if (curH && !curH.broken && cl > curH.p) {
+        curH.broken = true;
+        bos.push({ dir: 1, idx: i, sw: curH.i, level: curH.p });
+        m = -1;
+        for (k = curH.i + 1; k < i; k++) { if (m < 0 || d[k][3] < d[m][3]) m = k; }
+        if (m >= 0) {
+          oc = m;
+          if (d[oc][4] >= d[oc][1]) { for (k = m - 1; k >= Math.max(curH.i, m - 3); k--) { if (d[k][4] < d[k][1]) { oc = k; break; } } }
+          mb = maxBody(oc + 1, i);
+          key = "1|" + oc;
+          if (mb >= avg && !seen[key]) {
+            seen[key] = true;
+            ob = { dir: 1, idx: oc, bos: i, lo: d[oc][3], hi: d[oc][2], strong: mb >= 1.5 * avg, fvg: false, mit: null };
+            for (t = oc + 1; t < i; t++) {
+              if (d[t + 1][3] > d[t - 1][2]) {
+                f = { dir: 1, t: t, lo: d[t - 1][2], hi: d[t + 1][3], filled: null };
+                for (g = t + 2; g < n; g++) { if (d[g][3] <= f.lo) { f.filled = g; break; } }
+                fvgs.push(f); ob.fvg = true;
+              }
+            }
+            for (g = i + 1; g < n; g++) { if (d[g][3] <= ob.hi) { ob.mit = g; break; } }
+            obs.push(ob);
+          }
+        }
+      }
+      if (curL && !curL.broken && cl < curL.p) {
+        curL.broken = true;
+        bos.push({ dir: -1, idx: i, sw: curL.i, level: curL.p });
+        m = -1;
+        for (k = curL.i + 1; k < i; k++) { if (m < 0 || d[k][2] > d[m][2]) m = k; }
+        if (m >= 0) {
+          oc = m;
+          if (d[oc][4] <= d[oc][1]) { for (k = m - 1; k >= Math.max(curL.i, m - 3); k--) { if (d[k][4] > d[k][1]) { oc = k; break; } } }
+          mb = maxBody(oc + 1, i);
+          key = "-1|" + oc;
+          if (mb >= avg && !seen[key]) {
+            seen[key] = true;
+            ob = { dir: -1, idx: oc, bos: i, lo: d[oc][3], hi: d[oc][2], strong: mb >= 1.5 * avg, fvg: false, mit: null };
+            for (t = oc + 1; t < i; t++) {
+              if (d[t + 1][2] < d[t - 1][3]) {
+                f = { dir: -1, t: t, lo: d[t + 1][2], hi: d[t - 1][3], filled: null };
+                for (g = t + 2; g < n; g++) { if (d[g][2] >= f.hi) { f.filled = g; break; } }
+                fvgs.push(f); ob.fvg = true;
+              }
+            }
+            for (g = i + 1; g < n; g++) { if (d[g][2] >= ob.lo) { ob.mit = g; break; } }
+            obs.push(ob);
+          }
+        }
+      }
+    }
+    // fourchette récente, Fibonacci et OTE
+    var Wn = Math.min(n, 80), s0 = n - Wn, H = -Infinity, L = Infinity, hiI = s0, loI = s0;
+    for (i = s0; i < n; i++) { if (d[i][2] > H) { H = d[i][2]; hiI = i; } if (d[i][3] < L) { L = d[i][3]; loI = i; } }
+    var mid = (H + L) / 2, R = H - L, fib = null;
+    if (R > 0) {
+      var fd = hiI > loI ? 1 : -1;
+      var fp = function (r) { return fd === 1 ? H - r * R : L + r * R; };
+      var a1 = fp(0.62), a2 = fp(0.79);
+      fib = { dir: fd, H: H, L: L, start: fd === 1 ? loI : hiI, end: fd === 1 ? hiI : loI, lo: Math.min(a1, a2), hi: Math.max(a1, a2),
+        lv: [0.5, 0.62, 0.705, 0.79].map(function (r) { return { r: r, p: fp(r) }; }) };
+    }
+    var bias = bos.length ? bos[bos.length - 1].dir : 0;
+    obs.forEach(function (o) {
+      var cen = (o.lo + o.hi) / 2;
+      o.disc = o.dir === 1 ? cen < mid : cen > mid;
+      o.struct = bias === o.dir;
+      o.ote = !!fib && fib.dir === o.dir && o.lo <= fib.hi && o.hi >= fib.lo;
+      o.score = (o.strong ? 1 : 0) + (o.fvg ? 1 : 0) + (o.disc ? 1 : 0) + (o.struct ? 1 : 0) + (o.ote ? 1 : 0);
+    });
+    return { n: n, obs: obs, fvgs: fvgs, bos: bos, fib: fib, bias: bias, mid: mid, price: d[n - 1][4], t0: d[0][0], t1: d[n - 1][0] };
+  }
+
+  // Order block actif le plus proche du prix
+  function nearestOB(an, price) {
+    var best = null;
+    if (!an || !isNum(price)) return null;
+    an.obs.forEach(function (o) {
+      if (o.mit != null) return;
+      var dist = o.dir === 1 ? -(price - o.hi) / price * 100 : (o.lo - price) / price * 100;
+      if (!best || Math.abs(dist) < Math.abs(best.dist)) best = { ob: o, dist: dist };
+    });
+    return best;
+  }
+  function fibPos(an, price) {
+    if (!an || !an.fib) return "";
+    var f = an.fib;
+    if (price >= f.lo && price <= f.hi) return "in";
+    if (f.dir === 1) return price > f.hi ? "above" : "below";
+    return price < f.lo ? "below" : "above";
+  }
+
+  // Analyse automatique de chaque actif (bougies de 4 h sur 30 jours), pour la carte de chaleur et le debrief
+  function scanAll() {
+    if (scanning || Date.now() - scanAt < 600000) return;
+    scanning = true; updateScan();
+    var ids = [];
+    ASSETS.forEach(function (a) { if (a.cg) ids.push(a.cg); });
+    var q = 0;
+    (function next() {
+      if (q >= ids.length) { scanning = false; scanAt = Date.now(); renderHeat(); rebuildLines(); return; }
+      var id = ids[q++], key = id + "|30", c = OHLC[key];
+      function done(d, wait) { var an = analyze(d); if (an) SCAN[id] = { an: an }; updateScan(); setTimeout(next, wait); }
+      if (c && Date.now() - c.t < 300000) { done(c.data, 0); return; }
+      getJson("https://api.coingecko.com/api/v3/coins/" + id + "/ohlc?vs_currency=usd&days=30").then(function (j) {
+        if (!Array.isArray(j)) throw new Error("ohlc");
+        var d = j.filter(function (r) { return Array.isArray(r) && r.length >= 5 && isNum(r[0]) && isNum(r[1]) && isNum(r[2]) && isNum(r[3]) && isNum(r[4]); });
+        if (d.length < 12) throw new Error("short");
+        OHLC[key] = { t: Date.now(), data: d };
+        done(d, 1600);
+      }).catch(function () { setTimeout(next, 1600); });
+    })();
+  }
+
+  function pxText(a, v) { return nfs(v, a.d >= 2 && v < 1000 ? 2 : 0); }
+  function obSay(id, long) {
+    var a = null, s2 = SCAN[id];
+    ASSETS.forEach(function (x) { if (x.cg === id) a = x; });
+    if (!a || !s2) return "";
+    var price = a.price, an = s2.an, near = nearestOB(an, price), txt = "";
+    var dirW = function (o) { return o.dir === 1 ? "haussier" : "baissier"; };
+    if (near) {
+      var dd = nfs(Math.abs(near.dist), 1), above = near.dist > 0;
+      txt = (long ? "Un order block " : "order block ") + dirW(near.ob) + ", zone " + pxText(a, near.ob.lo) + " à " + pxText(a, near.ob.hi) + " dollars, à " + dd + " pour cent " + (above ? "au-dessus" : "sous") + " du prix, concordance " + near.ob.score + " sur 5.";
+    } else txt = long ? "Aucun order block actif détecté." : "aucun order block actif.";
+    if (long && an.fib) {
+      var fpz = fibPos(an, price), f = an.fib;
+      txt += " Zone OTE entre " + pxText(a, f.lo) + " et " + pxText(a, f.hi) + " dollars" + (fpz === "in" ? ", le prix est dedans." : fpz === "above" ? ", le prix est au-dessus." : ", le prix est en dessous.");
+    }
+    return txt;
+  }
+
+  function buildChartChips() {
+    var ba = $("ch-assets"), bp = $("ch-periods");
+    ba.textContent = ""; bp.textContent = "";
+    ASSETS.forEach(function (a) {
+      if (!a.cg) return;
+      var b = el("button", "", a.name === "Or" ? "Or" : a.sym);
+      b.type = "button"; b.setAttribute("data-id", a.cg); b.setAttribute("aria-pressed", a.cg === TR.asset ? "true" : "false");
+      b.addEventListener("click", function () { selectAsset(a.cg, false); });
+      ba.appendChild(b);
+    });
+    var bl = $("ch-layers");
+    bl.textContent = "";
+    [["ob", "Order blocks"], ["fvg", "FVG"], ["bos", "BOS"], ["ote", "OTE"], ["mit", "Touchés"], ["line", "Ligne"]].forEach(function (L) {
+      var b = el("button", "", L[1]);
+      b.type = "button"; b.setAttribute("aria-pressed", TR.show[L[0]] ? "true" : "false");
+      b.addEventListener("click", function () { TR.show[L[0]] = !TR.show[L[0]]; b.setAttribute("aria-pressed", TR.show[L[0]] ? "true" : "false"); drawChart(); });
+      bl.appendChild(b);
+    });
+    PERIODS.forEach(function (p) {
+      var b = el("button", "", p[1]);
+      b.type = "button"; b.setAttribute("data-days", String(p[0])); b.setAttribute("aria-pressed", p[0] === TR.days ? "true" : "false");
+      b.addEventListener("click", function () { TR.days = p[0]; syncChips(); loadChart(false); });
+      bp.appendChild(b);
+    });
+  }
+  function syncChips() {
+    Array.prototype.forEach.call($("ch-assets").children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === TR.asset ? "true" : "false"); });
+    Array.prototype.forEach.call($("ch-periods").children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-days") === String(TR.days) ? "true" : "false"); });
+  }
+  function selectAsset(id, goChart) {
+    TR.asset = id;
+    chartStarted = true;
+    syncChips();
+    loadChart(false);
+    if (goChart) { try { $("ch-card").scrollIntoView({ block: "start" }); } catch (e) {} }
+  }
+
+  function setChartData(d) {
+    chartData = d;
+    chartState = d ? "ok" : chartState;
+    chartAn = d ? analyze(d) : null;
+    renderZones();
+    drawChart();
+  }
+
+  function loadChart(force) {
+    var key = TR.asset + "|" + TR.days, c = OHLC[key];
+    hover = -1;
+    if (c && !force && Date.now() - c.t < 300000) { setChartData(c.data); return; }
+    chartState = "loading"; setChartData(null);
+    getJson("https://api.coingecko.com/api/v3/coins/" + TR.asset + "/ohlc?vs_currency=usd&days=" + TR.days).then(function (j) {
+      if (!Array.isArray(j)) throw new Error("ohlc");
+      var d = j.filter(function (r) { return Array.isArray(r) && r.length >= 5 && isNum(r[0]) && isNum(r[1]) && isNum(r[2]) && isNum(r[3]) && isNum(r[4]); });
+      if (d.length < 2) throw new Error("ohlc short");
+      OHLC[key] = { t: Date.now(), data: d };
+      if (key === TR.asset + "|" + TR.days) setChartData(d);
+    }).catch(function () {
+      if (key === TR.asset + "|" + TR.days) { chartState = "fail"; drawChart(); }
+    });
+  }
+
+  function renderZones() {
+    var box = $("zones");
+    box.textContent = "";
+    var per = ""; PERIODS.forEach(function (p) { if (p[0] === TR.days) per = p[1]; });
+    $("zones-for").textContent = assetName(TR.asset) + " · " + per;
+    if (!chartAn) { box.appendChild(el("p", "hint", chartState === "fail" ? "Zones indisponibles : le graphique n'a pas pu se charger." : "Les zones apparaissent quand le graphique est chargé.")); return; }
+    var an = chartAn, price = an.price;
+    ASSETS.forEach(function (a) { if (a.cg === TR.asset && a.live && isNum(a.price)) price = a.price; });
+    var bias = el("div", "zinfo");
+    if (an.bias) {
+      var lb = an.bos[an.bos.length - 1];
+      bias.appendChild(el("b", "", an.bias === 1 ? "Structure haussière" : "Structure baissière"));
+      bias.appendChild(document.createTextNode(" · dernière cassure (BOS) " + (an.bias === 1 ? "▲" : "▼") + " le " + fmtT(chartData[lb.idx][0], 2) + " à " + fmtP(lb.level)));
+    } else { bias.appendChild(el("b", "", "Aucune cassure de structure")); bias.appendChild(document.createTextNode(" détectée sur cette période.")); }
+    box.appendChild(bias);
+    var act = [];
+    an.obs.forEach(function (o) { if (o.mit == null) { var dist = o.dir === 1 ? -(price - o.hi) / price * 100 : (o.lo - price) / price * 100; act.push({ o: o, dist: dist }); } });
+    act.sort(function (a, b) { return Math.abs(a.dist) - Math.abs(b.dist); });
+    if (!act.length) box.appendChild(el("div", "zinfo", "Aucun order block actif : toutes les zones détectées ont déjà été touchées par le prix."));
+    act.slice(0, 3).forEach(function (x) {
+      var o = x.o, row = el("div", "zrow");
+      // anneau de concordance
+      var ring = el("div", "z-ring"), C = 2 * Math.PI * 26;
+      var svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("viewBox", "0 0 64 64"); svg.setAttribute("aria-hidden", "true");
+      var tr = document.createElementNS(SVGNS, "circle");
+      tr.setAttribute("cx", "32"); tr.setAttribute("cy", "32"); tr.setAttribute("r", "26"); tr.setAttribute("fill", "none"); tr.setAttribute("stroke", "var(--line)"); tr.setAttribute("stroke-width", "6");
+      var pg = document.createElementNS(SVGNS, "circle");
+      pg.setAttribute("cx", "32"); pg.setAttribute("cy", "32"); pg.setAttribute("r", "26"); pg.setAttribute("fill", "none"); pg.setAttribute("stroke", "var(--accent)"); pg.setAttribute("stroke-width", "6"); pg.setAttribute("stroke-linecap", "round");
+      pg.setAttribute("stroke-dasharray", (C * o.score / 5).toFixed(1) + " " + C.toFixed(1)); pg.setAttribute("transform", "rotate(-90 32 32)");
+      svg.appendChild(tr); svg.appendChild(pg);
+      ring.appendChild(svg); ring.appendChild(el("b", "", o.score + "/5"));
+      ring.setAttribute("role", "img"); ring.setAttribute("aria-label", "Concordance " + o.score + " sur 5");
+      row.appendChild(ring);
+      var body = el("div", "z-body");
+      var h = el("div", "z-head");
+      h.appendChild(el("span", o.dir === 1 ? "bull" : "bear", o.dir === 1 ? "▲ Order block haussier" : "▼ Order block baissier"));
+      body.appendChild(h);
+      var sub = el("div", "z-sub");
+      sub.appendChild(el("b", "", fmtP(o.lo) + " – " + fmtP(o.hi) + " $"));
+      sub.appendChild(document.createTextNode(" · à " + nf(Math.abs(x.dist), 1) + " % " + (x.dist > 0 ? "au-dessus du" : "sous le") + " prix"));
+      body.appendChild(sub);
+      var tags = el("div", "z-tags");
+      [["Impulsion forte", o.strong], ["FVG", o.fvg], [o.dir === 1 ? "Discount" : "Premium", o.disc], ["Sens de la structure", o.struct], ["Dans l'OTE", o.ote]].forEach(function (tg) { tags.appendChild(el("span", "ztag" + (tg[1] ? " ok" : ""), tg[0])); });
+      body.appendChild(tags);
+      row.appendChild(body);
+      // piste de distance prix / zone
+      var span = (o.hi - o.lo) || price * 0.002, lo = Math.min(o.lo, price) - span * 1.2, hi = Math.max(o.hi, price) + span * 1.2;
+      var pp = function (v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); };
+      var wrap = el("div", "z-track-wrap"), tk = el("div", "z-track");
+      tk.style.color = o.dir === 1 ? "var(--up)" : "var(--down)";
+      var zb = el("div", "z"); zb.style.left = pp(o.lo) + "%"; zb.style.width = Math.max(2, pp(o.hi) - pp(o.lo)) + "%";
+      var pm = el("div", "p"); pm.style.left = pp(price) + "%";
+      tk.appendChild(zb); tk.appendChild(pm); wrap.appendChild(tk); row.appendChild(wrap);
+      box.appendChild(row);
+    });
+    if (an.fib) {
+      var f = an.fib, pos = fibPos(an, price), ot = el("div", "zinfo");
+      ot.appendChild(el("b", "", "OTE " + (f.dir === 1 ? "▲" : "▼") + " (Fibonacci 62 à 79 %)"));
+      ot.appendChild(document.createTextNode(" · " + fmtP(f.lo) + " – " + fmtP(f.hi) + " $ · jambe " + (f.dir === 1 ? "haussière" : "baissière") + " " + fmtP(f.dir === 1 ? f.L : f.H) + " → " + fmtP(f.dir === 1 ? f.H : f.L) + ". " +
+        (pos === "in" ? "Le prix est dans la zone." : pos === "above" ? "Le prix est au-dessus de la zone." : "Le prix est sous la zone.")));
+      box.appendChild(ot);
+    }
+  }
+
+  function hexRGB(c) {
+    var h = (c || "").trim();
+    if (h.charAt(0) !== "#") return null;
+    h = h.slice(1); if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
+    var n = parseInt(h, 16);
+    return isNaN(n) ? null : [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rg(c, a) { var v = hexRGB(c); return v ? "rgba(" + v[0] + "," + v[1] + "," + v[2] + "," + a + ")" : c; }
+
+  function drawChart() {
+    var cv = $("ch");
+    if (!cv || !cv.getContext) return;
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3), W = r.width, H = r.height;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var cs = getComputedStyle(document.documentElement);
+    var cUp = cs.getPropertyValue("--up").trim(), cDn = cs.getPropertyValue("--down").trim(), cMu = cs.getPropertyValue("--muted").trim(), cA2 = cs.getPropertyValue("--accent-2").trim(), cA = cs.getPropertyValue("--accent").trim(), cFg = cs.getPropertyValue("--fg").trim(), cW = cs.getPropertyValue("--warn").trim(), cBg = cs.getPropertyValue("--bg").trim();
+    var bgv = hexRGB(cBg), dark = !bgv || (bgv[0] * 0.3 + bgv[1] * 0.59 + bgv[2] * 0.11) < 110;
+    function glow(c, b) { if (dark) { ctx.shadowColor = c; ctx.shadowBlur = b; } }
+    function noglow() { ctx.shadowBlur = 0; }
+    var FONT = "10px ui-monospace, Menlo, Consolas, monospace";
+    var per = null; PERIODS.forEach(function (p) { if (p[0] === TR.days) per = p; });
+    ctx.font = FONT;
+    ctx.textBaseline = "middle";
+    var read = $("ch-read"), foot = $("ch-foot");
+    if (chartState !== "ok" || !chartData) {
+      ctx.fillStyle = cMu; ctx.textAlign = "center";
+      ctx.fillText(chartState === "loading" ? "Chargement…" : chartState === "fail" ? "Graphique indisponible (Internet requis). Touche Recharger." : "", W / 2, H / 2);
+      read.textContent = assetName(TR.asset);
+      foot.textContent = "";
+      return;
+    }
+    var d = chartData, n = d.length, padL = 6, padR = 58, padT = 16, padB = 22;
+    var pw = W - padL - padR, ph = H - padT - padB, step = pw / n, bw = Math.max(1.2, Math.min(14, step * 0.64));
+    var mn = Infinity, mx = -Infinity, i;
+    for (i = 0; i < n; i++) { if (d[i][3] < mn) mn = d[i][3]; if (d[i][2] > mx) mx = d[i][2]; }
+    var pad = (mx - mn) * 0.07 || mx * 0.01 || 1; mn -= pad; mx += pad;
+    function Y(v) { return padT + (mx - v) / (mx - mn) * ph; }
+    function X(k) { return padL + step * (k + 0.5); }
+    geom = { padL: padL, step: step, n: n };
+    var an = chartAn, sh = TR.show, rx = W - padR;
+    function clipY(v) { return Math.max(padT, Math.min(padT + ph, Y(v))); }
+    function chip(x, y, t, col) {
+      ctx.font = "600 9px ui-monospace, Menlo, Consolas, monospace";
+      var w = ctx.measureText(t).width + 8;
+      x = Math.max(padL, Math.min(x, rx - w));
+      ctx.globalAlpha = 0.88; ctx.fillStyle = cBg; ctx.fillRect(x, y - 7, w, 14); ctx.globalAlpha = 1;
+      ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y - 6.5, w - 1, 13);
+      ctx.fillStyle = col; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(t, x + 4, y + 0.5);
+      ctx.font = FONT;
+    }
+    // grille de cockpit et échelle de prix
+    ctx.lineWidth = 1; ctx.textAlign = "left";
+    for (i = 0; i <= 4; i++) {
+      var yy = padT + ph * i / 4, val = mx - (mx - mn) * i / 4;
+      ctx.strokeStyle = cA; ctx.globalAlpha = 0.13; ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(rx, yy); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = cMu; ctx.fillText(fmtP(val), rx + 6, yy);
+    }
+    ctx.strokeStyle = cA; ctx.globalAlpha = 0.06;
+    for (i = 0; i < n; i += 10) { ctx.beginPath(); ctx.moveTo(X(i), padT); ctx.lineTo(X(i), padT + ph); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    ctx.textBaseline = "alphabetic";
+    [0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1].forEach(function (k, j) {
+      ctx.textAlign = j === 0 ? "left" : j === 3 ? "right" : "center";
+      ctx.fillStyle = cMu;
+      ctx.fillText(fmtT(d[k][0], TR.days), j === 0 ? padL : j === 3 ? rx : X(k), H - 6);
+    });
+    ctx.textBaseline = "middle";
+    // calques sous les bougies : OTE, FVG, order blocks
+    if (an) {
+      if (sh.ote && an.fib) {
+        var fb = an.fib, fx0 = X(fb.end), yh = clipY(fb.hi), yl = clipY(fb.lo);
+        if (yl - yh > 1) {
+          var og = ctx.createLinearGradient(fx0, 0, rx, 0); og.addColorStop(0, rg(cW, 0.28)); og.addColorStop(1, rg(cW, 0.05));
+          ctx.fillStyle = og; ctx.fillRect(fx0, yh, rx - fx0, yl - yh);
+        }
+        ctx.lineWidth = 1; ctx.strokeStyle = cW; ctx.fillStyle = cW; ctx.textAlign = "left";
+        [[0, fb.dir === 1 ? fb.H : fb.L], [1, fb.dir === 1 ? fb.L : fb.H]].forEach(function (e) { var yv = Y(e[1]); if (yv >= padT && yv <= padT + ph) { ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.moveTo(X(fb.start), yv); ctx.lineTo(rx, yv); ctx.stroke(); ctx.globalAlpha = 1; ctx.fillText(e[0] === 0 ? "0" : "1", X(fb.start) + 3, yv - 7); } });
+        glow(cW, 6);
+        fb.lv.forEach(function (lv) {
+          var yv = Y(lv.p); if (yv < padT || yv > padT + ph) return;
+          ctx.globalAlpha = lv.r === 0.705 ? 0.95 : 0.8; ctx.setLineDash(lv.r === 0.705 ? [] : [4, 3]); ctx.lineWidth = lv.r === 0.705 ? 1 : 1.2;
+          ctx.beginPath(); ctx.moveTo(fx0, yv); ctx.lineTo(rx, yv); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+        });
+        noglow();
+        chip(rx - 78, clipY((fb.lo + fb.hi) / 2), "OTE 62–79 %", cW);
+      }
+      if (sh.fvg) {
+        an.fvgs.forEach(function (f) {
+          if (f.filled != null && !sh.mit) return;
+          var x0 = X(f.t - 1) - step / 2, x1 = f.filled != null ? X(f.filled) : rx, y0 = clipY(f.hi), y1 = clipY(f.lo);
+          if (y1 - y0 < 1) return;
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+          ctx.strokeStyle = cA2; ctx.globalAlpha = f.filled != null ? 0.25 : 0.5; ctx.lineWidth = 1;
+          for (var k = -(y1 - y0); k < x1 - x0 + (y1 - y0); k += 6) { ctx.beginPath(); ctx.moveTo(x0 + k, y1); ctx.lineTo(x0 + k + (y1 - y0), y0); ctx.stroke(); }
+          ctx.restore();
+          ctx.globalAlpha = f.filled != null ? 0.4 : 0.9; glow(cA2, 6); ctx.strokeStyle = cA2; ctx.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0 - 1, y1 - y0 - 1); noglow(); ctx.globalAlpha = 1;
+        });
+      }
+      if (sh.ob) {
+        var shown = an.obs.filter(function (o) { return o.mit == null || sh.mit; }).slice(-8);
+        shown.forEach(function (o) {
+          var col = o.dir === 1 ? cUp : cDn, x0 = X(o.idx) - step / 2, x1 = o.mit != null ? X(o.mit) : rx, y0 = clipY(o.hi), y1 = clipY(o.lo), mit = o.mit != null;
+          if (y1 - y0 < 1) return;
+          var g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, rg(col, mit ? 0.16 : 0.42)); g.addColorStop(1, rg(col, mit ? 0.03 : 0.07));
+          ctx.fillStyle = g; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+          ctx.globalAlpha = mit ? 0.5 : 1; glow(col, 10); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0 - 1, y1 - y0 - 1); noglow(); ctx.globalAlpha = 1;
+          chip(x0 + 4, Math.max(padT + 7, y0 - 9), (o.dir === 1 ? "OB▲ " : "OB▼ ") + o.score + "/5", col);
+        });
+      }
+    }
+    // bougies lumineuses ou ligne de lumière
+    if (sh.line) {
+      var lgr = ctx.createLinearGradient(padL, 0, rx, 0); lgr.addColorStop(0, cA); lgr.addColorStop(1, cA2);
+      var agr = ctx.createLinearGradient(0, padT, 0, padT + ph); agr.addColorStop(0, rg(cA, 0.28)); agr.addColorStop(1, rg(cA2, 0));
+      ctx.beginPath();
+      for (i = 0; i < n; i++) { if (i) ctx.lineTo(X(i), Y(d[i][4])); else ctx.moveTo(X(i), Y(d[i][4])); }
+      ctx.lineTo(X(n - 1), padT + ph); ctx.lineTo(X(0), padT + ph); ctx.closePath(); ctx.fillStyle = agr; ctx.fill();
+      glow(cA, 12); ctx.strokeStyle = lgr; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.beginPath();
+      for (i = 0; i < n; i++) { if (i) ctx.lineTo(X(i), Y(d[i][4])); else ctx.moveTo(X(i), Y(d[i][4])); }
+      ctx.stroke(); noglow();
+    } else {
+      var gl = n <= 220;
+      for (i = 0; i < n; i++) {
+        var o2 = d[i][1], hi = d[i][2], lo = d[i][3], cl = d[i][4], up = cl >= o2, col2 = up ? cUp : cDn, x = X(i);
+        if (gl) glow(col2, 6);
+        ctx.strokeStyle = col2; ctx.fillStyle = col2; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, Y(hi)); ctx.lineTo(x, Y(lo)); ctx.stroke();
+        var top = Y(Math.max(o2, cl)), hgt = Math.max(1, Math.abs(Y(o2) - Y(cl)));
+        ctx.fillRect(x - bw / 2, top, bw, hgt);
+      }
+      noglow();
+    }
+    // moyenne mobile 20
+    if (n >= 20) {
+      ctx.strokeStyle = cA2; ctx.lineWidth = 1.4; ctx.globalAlpha = 0.9; ctx.beginPath();
+      var sm = 0, started = false;
+      for (i = 0; i < n; i++) {
+        sm += d[i][4]; if (i >= 20) sm -= d[i - 20][4];
+        if (i >= 19) { var mm = sm / 20; if (!started) { ctx.moveTo(X(i), Y(mm)); started = true; } else ctx.lineTo(X(i), Y(mm)); }
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    // BOS par-dessus
+    if (an && sh.bos) {
+      an.bos.slice(-6).forEach(function (b) {
+        var yv = Y(b.level); if (yv < padT || yv > padT + ph) return;
+        glow(cA, 6); ctx.strokeStyle = cA; ctx.lineWidth = 1; ctx.globalAlpha = 0.9; ctx.setLineDash([5, 3]);
+        ctx.beginPath(); ctx.moveTo(X(b.sw), yv); ctx.lineTo(X(b.idx), yv); ctx.stroke(); ctx.setLineDash([]); noglow(); ctx.globalAlpha = 1;
+        chip((X(b.sw) + X(b.idx)) / 2 - 14, yv + (b.dir === 1 ? -9 : 10), "BOS" + (b.dir === 1 ? "▲" : "▼"), cA);
+      });
+    }
+    // dernier prix + faisceau de scan
+    var lc = d[n - 1][4], ly = Y(lc), lup = d[n - 1][4] >= d[0][1], lcol = lup ? cUp : cDn;
+    ctx.setLineDash([2, 4]); ctx.strokeStyle = lcol; ctx.lineWidth = 1; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(rx, ly); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    glow(lcol, 10); ctx.fillStyle = lcol; ctx.fillRect(rx + 1, ly - 8, padR - 1, 16); noglow();
+    ctx.fillStyle = "#031018"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(fmtP(lc), rx + 5, ly);
+    var sg = ctx.createLinearGradient(rx - 80, 0, rx, 0); sg.addColorStop(0, rg(cA, 0)); sg.addColorStop(1, rg(cA, dark ? 0.14 : 0.08));
+    ctx.fillStyle = sg; ctx.fillRect(rx - 80, padT, 80, ph);
+    glow(cA, 8); ctx.fillStyle = cA; ctx.fillRect(rx - 1, padT, 1.5, ph); noglow();
+    // curseur
+    var k2 = hover >= 0 ? Math.min(n - 1, hover) : -1;
+    if (k2 >= 0) {
+      ctx.strokeStyle = cFg; ctx.globalAlpha = 0.6; ctx.setLineDash([2, 3]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(k2), padT); ctx.lineTo(X(k2), padT + ph); ctx.moveTo(padL, Y(d[k2][4])); ctx.lineTo(rx, Y(d[k2][4])); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    // texte de lecture
+    var q = d[k2 >= 0 ? k2 : n - 1];
+    var chgP = (d[n - 1][4] / d[0][1] - 1) * 100;
+    read.textContent = "";
+    var head = el("b", "", assetName(TR.asset) + " · " + fmtFull(q[0]));
+    read.appendChild(head);
+    read.appendChild(document.createTextNode("  O " + fmtP(q[1]) + "  H " + fmtP(q[2]) + "  B " + fmtP(q[3]) + "  F " + fmtP(q[4]) + (k2 < 0 ? "  · période " + pctShow(chgP) : "")));
+    foot.textContent = "Source CoinGecko · bougies de " + (per ? per[2] : "") + " · ligne violette = moyenne mobile sur 20 bougies. O ouverture, H haut, B bas, F fermeture. OB order block (note de concordance sur 5), FVG déséquilibre, BOS cassure de structure, OTE zone Fibonacci 62 à 79 %.";
+  }
+
+  (function () {
+    var cv = $("ch");
+    function hv(e) {
+      if (!geom) return;
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left;
+      var k = Math.floor((x - geom.padL) / geom.step);
+      hover = Math.max(0, Math.min(geom.n - 1, k));
+      clearTimeout(hoverTimer);
+      drawChart();
+    }
+    cv.addEventListener("pointerdown", hv);
+    cv.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.buttons) hv(e); });
+    cv.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") { hoverTimer = setTimeout(function () { hover = -1; drawChart(); }, 2500); } });
+    cv.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = -1; drawChart(); } });
+    window.addEventListener("resize", function () { if (!$("v-trading").hidden) drawChart(); });
+    $("ch-reload").addEventListener("click", function () { loadChart(true); });
+  })();
+  buildChartChips();
+
+  // ---------- Widgets TradingView (chargés seulement sur demande) ----------
+  var TV_SYMS = [["S&P 500", "SP:SPX"], ["Nasdaq", "NASDAQ:NDX"], ["Or", "OANDA:XAUUSD"], ["MSCI World", "AMEX:URTH"], ["Chine", "TVC:HSI"], ["CAC 40", "TVC:CAC40"], ["Nikkei", "TVC:NI225"], ["Bitcoin", "COINBASE:BTCUSD"]];
+  var tvSym = TV_SYMS[0][1], tvLoaded = false;
+  function tvTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  }
+  function loadTV(boxId, src, cfg, failMsg) {
+    var box = $(boxId);
+    box.textContent = "";
+    var wrap = el("div", "tradingview-widget-container");
+    wrap.style.cssText = "width:100%;height:100%";
+    var inner = el("div", "tradingview-widget-container__widget");
+    inner.style.cssText = "width:100%;height:100%";
+    wrap.appendChild(inner);
+    var sc = document.createElement("script");
+    sc.src = src; sc.async = true; sc.text = JSON.stringify(cfg);
+    wrap.appendChild(sc);
+    box.appendChild(wrap);
+    setTimeout(function () {
+      if (!box.querySelector("iframe")) { box.textContent = ""; box.appendChild(el("p", "hint", failMsg)); }
+    }, 14000);
+  }
+  function loadTVChart() {
+    tvLoaded = true;
+    loadTV("tv-box", "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js",
+      { autosize: true, symbol: tvSym, interval: "60", timezone: "Europe/Paris", theme: tvTheme(), style: "1", locale: "fr", allow_symbol_change: false, hide_side_toolbar: true, calendar: false, support_host: "https://www.tradingview.com" },
+      "Le graphique n'a pas pu se charger. Vérifie ta connexion Internet puis recharge Orion.");
+  }
+  TV_SYMS.forEach(function (s) {
+    var b = el("button", "", s[0]);
+    b.type = "button"; b.setAttribute("data-sym", s[1]); b.setAttribute("aria-pressed", s[1] === tvSym ? "true" : "false");
+    b.addEventListener("click", function () {
+      tvSym = s[1];
+      Array.prototype.forEach.call($("tv-syms").children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if (tvLoaded) loadTVChart();
+    });
+    $("tv-syms").appendChild(b);
+  });
+  $("tv-load").addEventListener("click", loadTVChart);
+  $("cal-load").addEventListener("click", function () {
+    loadTV("cal-box", "https://s3.tradingview.com/external-embedding/embed-widget-events.js",
+      { colorTheme: tvTheme(), isTransparent: true, width: "100%", height: "100%", locale: "fr", importanceFilter: "-1,0,1", countryFilter: "us,eu,fr,cn,jp,gb" },
+      "Le calendrier n'a pas pu se charger. Utilise les liens Investing.com ou TradingView ci-dessous.");
+  });
+
+  // ---------- Navigation par onglets ----------
+  var VIEWS = ["brief", "marches", "trading", "agenda"];
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    if (VIEWS.indexOf(h) < 0) h = "brief";
+    VIEWS.forEach(function (v) { $("v-" + v).hidden = (v !== h); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) {
+      if (a.getAttribute("data-view") === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (h === "brief") { orb.resize(); orb.kick(); globe.resize(); globe.kick(); } else { orb.pause(); globe.pause(); }
+    if (h === "trading") { if (!chartStarted) { chartStarted = true; loadChart(false); } else { drawChart(); } }
+  }
+  window.addEventListener("hashchange", route);
+
+  // ---------- Actualisation (prix et météo en direct) ----------
+  var busy = false, lastRefresh = 0;
+  function refreshAll(force) {
+    var now = Date.now();
+    if (busy || (!force && now - lastRefresh < 60000)) return;
+    busy = true;
+    var btn = $("refresh");
+    btn.disabled = true; btn.textContent = "Actualisation…";
+    var p1 = getJson(WX_URL).then(applyWeather).catch(function () { if (WX_STATE !== "ok") WX_STATE = "fail"; });
+    var p2 = getJson(CG_URL).then(applyCrypto).catch(function () { if (CG_STATE !== "ok") CG_STATE = "fail"; });
+    var p3 = getJson(MK_URL).then(applyMarkets).catch(function () { if (MK_STATE !== "ok") MK_STATE = "fail"; });
+    Promise.all([p1, p2, p3]).then(function () {
+      busy = false; lastRefresh = Date.now();
+      btn.disabled = false; btn.textContent = "Actualiser";
+      renderAll(); rebuildLines(); if (state === "idle") ui();
+      setTimeout(scanAll, 1200);
+    });
+  }
+  $("refresh").addEventListener("click", function () { refreshAll(true); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshAll(false); });
+
+  // ---------- Styles de couleur ----------
+  var SKINS = [["cyan", "Cyan", "#38e1ff", "#9a86ff"], ["or", "Or", "#ffc24a", "#ff7a45"], ["matrix", "Matrix", "#3dff9a", "#12c2a0"], ["neon", "Néon", "#ff4fd8", "#4f8bff"]];
+  var skin = "cyan";
+  try { var ss = localStorage.getItem("orion-skin"); if (ss) skin = ss; } catch (e) {}
+  function applySkin(k, save) {
+    var ok = SKINS.some(function (s) { return s[0] === k; });
+    if (!ok) k = "cyan";
+    skin = k;
+    if (k === "cyan") document.documentElement.removeAttribute("data-skin"); else document.documentElement.setAttribute("data-skin", k);
+    if (save) { try { localStorage.setItem("orion-skin", k); } catch (e) {} }
+    var bs = $("swatches").children;
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-skin") === k ? "true" : "false");
+    orb.recolor();
+  }
+  SKINS.forEach(function (s) {
+    var b = el("button");
+    b.type = "button";
+    b.setAttribute("data-skin", s[0]);
+    b.setAttribute("aria-label", "Style " + s[1]);
+    b.title = s[1];
+    b.style.background = "linear-gradient(135deg," + s[2] + "," + s[3] + ")";
+    b.addEventListener("click", function () { fx("tap"); applySkin(s[0], true); });
+    $("swatches").appendChild(b);
+  });
+  applySkin(skin, false);
+  $("fx").checked = fxOn;
+  $("fx").addEventListener("change", function () {
+    fxOn = this.checked;
+    try { localStorage.setItem("orion-fx", fxOn ? "1" : "0"); } catch (e) {}
+    if (fxOn) fx("tap");
+  });
+
+  // ---------- Écran de démarrage ----------
+  (function () {
+    var b = $("boot");
+    if (!b) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { b.hidden = true; return; }
+    var hr = 12;
+    try { hr = parseInt(parisNow().hour, 10); } catch (e) {}
+    var steps = ["Initialisation", "Connexion aux marchés", "Météo des 5 villes", (hr < 18 ? "Bonjour" : "Bonsoir") + " Diego"];
+    var sub = $("boot-sub"), done = false, timers = [];
+    function off() {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      b.classList.add("off");
+      setTimeout(function () { b.hidden = true; }, 600);
+    }
+    steps.forEach(function (t, i) { timers.push(setTimeout(function () { sub.textContent = t; }, i * 430)); });
+    timers.push(setTimeout(off, 1900));
+    b.addEventListener("click", off);
+  })();
+
+  // ---------- Démarrage ----------
+  renderAll();
+  renderSessions();
+  renderRows("key", KEY);
+  renderRows("watch", WATCH);
+  renderRows("agenda", AGENDA);
+  renderSources();
+  rebuildLines();
+  ui();
+  route();
+  refreshAll(true);
+  setInterval(renderClock, 30000);
+  setInterval(function () { refreshAll(false); }, 300000);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
